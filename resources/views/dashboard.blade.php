@@ -1,134 +1,75 @@
 @extends('layouts.master')
 
-@section('title', 'Moj nalog')
+@section('title', 'Moji oglasi — Trange Frange')
 
 @section('content')
-    <div class="container">
-        <h3 class="d-none">Account</h3>
-        <div class="card prod-card">
-            <div class="card-body prod-card">
-                <div class="row">
-                    <div class="col-lg-4">
-                        <div class="card shadow-none mb-3 mb-lg-0 border rounded-0">
-                            <div class="card-body">
-                                <div class="list-group list-group-flush"> <a href="/dashboard"
-                                        class="list-group-item active d-flex justify-content-between align-items-center">Dashboard
-                                        <i class='bx bx-tachometer fs-5'></i></a>
-                                    <a href="/offers"
-                                        class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Ponude
-                                        <i class='bx bx-refresh fs-5'></i></a>
-                                    <a href="/sendOffers"
-                                        class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Moji
-                                        zahtevi <i class='bx bx-refresh fs-5'></i></a>
-                                    <a href="/wishlist"
-                                        class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Oglasi
-                                        koje pratim <i class='bx bx-heart fs-5'></i></a>
-                                    {{-- <a href="account-addresses.html" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Addresses <i class='bx bx-home-smile fs-5'></i></a>
-                                <a href="account-payment-methods.html" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Payment Methods <i class='bx bx-credit-card fs-5'></i></a> --}}
-                                    <a href="/auth.edit/{{ auth()->user()->id }}"
-                                        class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Uredi
-                                        Profil <i class='bx bx-user-circle fs-5'></i></a>
-                                    <a href="{{ route('logout') }}"
-                                        class="list-group-item d-flex justify-content-between align-items-center bg-transparent"
-                                        onclick="event.preventDefault();
-                                document.getElementById('logout-form').submit();">
-                                        {{ __('Izlogujte se') }}<i class='bx bx-log-out fs-5'></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="card shadow-none mb-0 prod-card">
-                            <div class="card-body prod-card">
-                                <div class="col-lg-12">
-                                    <div class="card shadow-none mb-0">
-                                        <div class="card-body prod-card">
-                                            <div class="table-responsive">
-                                                <div class="filter-sidebar d-none d-xl-flex pb-2">
-                                                    {{-- <div class="card rounded-0">
-                                                    <button onclick="window.location.href='/products.create'" class="btn btn-dark col-3">Postavite oglas<i class='bx bx-plus'></i></button>
-                                                </div> --}}
-                                                </div>
-                                                <table class="table">
-                                                    <div class="rounded-0 mb-2">
-                                                        <button onclick="window.location.href='/products.create'"
-                                                            class="btn btn-add split-bg-warning ">Postavite oglas
-                                                            {{-- <i class='bx bx-plus'></i> --}}
-                                                        </button>
-                                                    </div>
-                                                    @if ($products->count() > 0)
-                                                        <thead class="table-light">
-                                                            <tr>
-                                                                <th>ID</th>
-                                                                {{-- <th>Datum kreiranja</th> --}}
-                                                                <th>Slika</th>
-                                                                <th>Naziv</th>
-                                                                <th>Uredi</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            @foreach ($products as $product)
-                                                                @php
-                                                                    $images = $product->images
-                                                                        ? explode(',', $product->images)
-                                                                        : [];
-                                                                @endphp
-                                                                <tr>
-                                                                    <td>#{{ $product->id }}</td>
-                                                                    {{-- <td>{{$product->created_at->toFormattedDateString()}}</td> --}}
-                                                                    <td>
-                                                                        <div class=""><img src="/storage/Product_images/{{ $images[0] }}" class="img-fluid rounded = 9" style="width: 50px; height: 50px;" alt=""></div>       
-                                                                    </td>
-                                                                    <td>{{ $product->name }}</td>
-                                                                    <td>
-                                                                        <div class="d-flex gap-2">
-                                                                            <a title="Pogledaj" href="{{ route('products.show', $product->id) }}"><img src="/assets/images/eye.svg" style="width: 16px" alt="" srcset=""></a>      
-                                                                            <a title="Uredi" href="{{ route('products.edit', $product->id) }}"><img src="/assets/images/edit.svg" style="width: 16px" alt="" srcset=""></a>     
-                                                                            {{-- <form class="d-grid gap-2 col-6 p-0 m-0" action="{{route('product.destroy', $product->id)}}" id="frmDelete"  method="POST">
-                                                                            {{ csrf_field() }}
-                                                                            {{method_field('delete')}}  
-                                                                            <button class="deleteButton" style="border:none; transparent:none;"  type="submit">
-                                                                                <img src="/assets/images/delete.png" alt="" srcset="">                                                                        
-                                                                                <a href=""><img src="/assets/images/delete.png" alt="" srcset=""></a>
-                                                                            </button>                                                                
-                                                                            <a title="Obriši" id="frmDelete" onclick="document.form.submit" href=""><img src="/assets/images/delete.png" alt="" srcset=""></a>
+<div class="tf-page">
+    <div class="tf-wrap tf-account">
+        @include('partials.account-nav', ['active' => 'dashboard'])
 
-                                                                        </form>    --}}
-                                                                            {{-- <form class="d-grid gap-2 col-6 p-0 m-0" action="{{ route('product.destroy', $product->id) }}" id="frmDelete-{{ $product->id }}"method="POST">
-                                                                                {{ csrf_field() }}
-                                                                                {{ method_field('delete') }}
-                                                                                <a title="Obriši" class="deleteButton" data-id="{{ $product->id }}"href="#"><img src="/assets/images/delete.svg" style="width: 16px" alt="" srcset=""></a>         
-                                                                            </form> --}}
+        <main>
+            <header class="tf-page-head">
+                <div>
+                    <h1>Moji oglasi</h1>
+                    <p>Stvari koje si ponudio za razmenu.</p>
+                </div>
+                <a href="/products.create" class="tf-btn tf-btn--sun"><i class='bx bx-plus'></i> Postavi oglas</a>
+            </header>
 
-                                                                            <form class="" action="{{ route('product.destroy', $product->id) }}" id="frmDelete-{{ $product->id }}" method="POST">
-                                                                                {{ csrf_field() }}
-                                                                                {{ method_field('delete') }}
-                                                                                <button type="button" title="Obriši" class="deleteButton" onclick="confirmDelete(event, {{ $product->id }})">
-                                                                                    <img src="/assets/images/delete.svg" style="width: 16px" alt="">
-                                                                                </button>
-                                                                            </form>
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        </tbody>
-                                                    @else
-                                                        <div class="alert alert-info text-center" role="alert">
-                                                            <p>Nemate oglase za zamenu!</p>
-                                                        </div>
-                                                    @endif
-                                                </table>
-                                            </div>
-                                        </div>
+            @if ($products->count() > 0)
+                <div class="tf-card">
+                    <div class="tf-rows">
+                        @foreach ($products as $product)
+                            @php
+                                $images = $product->images ? array_values(array_filter(array_map('trim', explode(',', $product->images)))) : [];
+                                $isActive = ($product->status ?? 'active') === 'active';
+                            @endphp
+                            <div class="tf-row">
+                                @if (!empty($images) && $images[0] !== 'noimage.jpg')
+                                    <img class="tf-row__img" src="/storage/Product_images/{{ $images[0] }}" alt="" loading="lazy">
+                                @else
+                                    <span class="tf-row__img"><i class='bx bx-image'></i></span>
+                                @endif
+
+                                <div class="tf-row__main">
+                                    <a class="tf-row__title" href="{{ route('products.show', $product->id) }}">{{ $product->name }}</a>
+                                    <div class="tf-row__meta">
+                                        @if ($isActive)
+                                            <span class="tf-status tf-status--done">Aktivan</span>
+                                        @else
+                                            <span class="tf-status tf-status--muted">Razmenjen</span>
+                                        @endif
+                                        <span><i class='bx bx-show'></i> {{ $product->views ?? 0 }} pregleda</span>
+                                        @if ($product->created_at)
+                                            <span><i class='bx bx-calendar'></i> {{ $product->created_at->format('d.m.Y.') }}</span>
+                                        @endif
                                     </div>
                                 </div>
+
+                                <div class="tf-row__actions">
+                                    <a class="tf-icon-btn" href="{{ route('products.show', $product->id) }}" title="Pogledaj oglas" aria-label="Pogledaj oglas {{ $product->name }}"><i class='bx bx-show'></i></a>
+                                    <a class="tf-icon-btn" href="{{ route('products.edit', $product->id) }}" title="Izmeni oglas" aria-label="Izmeni oglas {{ $product->name }}"><i class='bx bx-edit-alt'></i></a>
+                                    <form action="{{ route('product.destroy', $product->id) }}" method="POST"
+                                          data-tf-confirm="Oglas „{{ $product->name }}“ će biti trajno obrisan, zajedno sa slikama."
+                                          data-tf-confirm-title="Obrisati oglas?" data-tf-confirm-button="Obriši oglas">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="tf-icon-btn tf-icon-btn--danger" title="Obriši oglas" aria-label="Obriši oglas {{ $product->name }}"><i class='bx bx-trash'></i></button>
+                                    </form>
+                                </div>
                             </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
-                <!--end row-->
-            </div>
-        </div>
+            @else
+                <div class="tf-empty">
+                    <i class='bx bx-package'></i>
+                    <h3>Još nemaš nijedan oglas</h3>
+                    <p>Slikaj stvar koju više ne koristiš i ponudi je za razmenu. Postavljanje traje par minuta.</p>
+                    <a href="/products.create" class="tf-btn tf-btn--forest"><i class='bx bx-plus'></i> Postavi prvi oglas</a>
+                </div>
+            @endif
+        </main>
     </div>
+</div>
 @endsection
-

@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function index()
     {
         $wishlists = Wishlist::where('user_id', auth()->user()->id)->withCount('products')->get();

@@ -1,112 +1,49 @@
 @extends('layouts.master')
-@section('title', 'Resetovanje Lozinke')
+
+@section('title', 'Nova lozinka — Trange Frange')
+@section('no_footer', '1')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Resetovanje Lozinke') }}</div>
+<div class="tf-auth">
+    @include('partials.auth-aside', [
+        'title' => 'Još samo jedan korak.',
+        'lead'  => 'Izaberi novu lozinku i odmah se vraćaš razmenama.',
+    ])
+    <main class="tf-auth__main">
+        <div class="tf-auth__box">
+            <h1>Postavi novu lozinku</h1>
+            <p class="tf-auth__lead">Lozinka treba da ima najmanje 8 karaktera.</p>
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('password.update') }}">
-                        @csrf
+            <form method="POST" action="{{ route('password.update') }}" class="tf-form" novalidate>
+                @csrf
+                <input type="hidden" name="token" value="{{ $token }}">
 
-                        <input type="hidden" name="token" value="{{ $token }}">
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Adresa') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                      {{-- <div class="row mb-3">
-                            <label for="inputChoosePassword" class="col-md-4 col-form-label text-md-end">Lozinka</label>
-                            <div class="col-md-6" id="show_hide_password1">
-                                <input type="password" name="password" required class="form-control border-end-0" id="inputChoosePassword1" placeholder="Lozinka" value="{{ old('password') }}">
-                                <a href="javascript:;" class="input-group-text bg-transparent" id="togglePassword1">
-                                    <i class='bx bx-hide' id="toggleIcon1"></i>
-                                </a>
-                            </div>
-                            @error('password')
-                                <div class="alert alert-warning py-2 px-3 mt-2">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="inputConfirmPassword" class="col-md-4 col-form-label text-md-end">Potvrdi lozinku</label>
-                            <div class="col-md-6" id="show_hide_password2">
-                                <input type="password" name="password_confirmation" required class="form-control border-end-0" id="inputConfirmPassword" placeholder="Potvrdi lozinku" value="{{ old('password_confirmation') }}">
-                                <a href="javascript:;" class="input-group-text bg-transparent" id="togglePassword2">
-                                    <i class='bx bx-hide' id="toggleIcon2"></i>
-                                </a>
-                            </div>
-                            @error('password')
-                                <div class="alert alert-warning py-2 px-3 mt-2">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div> --}}
-
-                        <div class="row mb-3">
-                            <label for="inputChoosePassword" class="col-md-4 col-form-label text-md-end">Lozinka</label>
-                            <div class="col-md-6 position-relative">
-                                <input type="password" name="password" required  class="form-control pr-5"  id="inputChoosePassword1"  placeholder="Lozinka"  value="{{ old('password') }}">
-
-                                <span class="position-absolute"  style="top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer;"  id="togglePassword1">
-                                    <i class='bx bx-hide' id="toggleIcon1"></i>
-                                </span>
-                                <div class="col-12">
-                                    @error('password')
-                                        <div class="alert alert-warning ">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mb-3">
-                            <label for="inputConfirmPassword" class="col-md-4 col-form-label text-md-end">Potvrdi lozinku</label>
-                            <div class="col-md-6 position-relative">
-                                <input type="password" name="password_confirmation" required class="form-control pr-5" id="inputConfirmPassword" placeholder="Potvrdi lozinku" value="{{ old('password_confirmation') }}" style="padding-right: 2.5rem;">
-
-                                <span  class="position-absolute"  style="top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer;"  id="togglePassword2">
-                                    <i class='bx bx-hide' id="toggleIcon2"></i>
-                                </span>
-                                <div class="col-12">
-                                    @error('password')
-                                        <div class="alert alert-warning">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Resetuj Lozinku') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+                <div class="tf-field">
+                    <label class="tf-label" for="email">Email adresa</label>
+                    <input class="tf-input @error('email') is-invalid @enderror" type="email" name="email" id="email" value="{{ $email ?? old('email') }}" required autocomplete="email">
+                    @error('email')<span class="tf-error"><i class='bx bx-error-circle'></i>{{ $message }}</span>@enderror
                 </div>
-            </div>
+
+                <div class="tf-field">
+                    <label class="tf-label" for="password">Nova lozinka</label>
+                    <div class="tf-pass">
+                        <input class="tf-input @error('password') is-invalid @enderror" type="password" name="password" id="password" required autocomplete="new-password" autofocus>
+                        <button type="button" class="tf-pass__toggle" data-tf-toggle-pass="password" aria-label="Prikaži lozinku"><i class='bx bx-show'></i></button>
+                    </div>
+                    @error('password')<span class="tf-error"><i class='bx bx-error-circle'></i>{{ $message }}</span>@enderror
+                </div>
+
+                <div class="tf-field">
+                    <label class="tf-label" for="password_confirmation">Ponovi novu lozinku</label>
+                    <div class="tf-pass">
+                        <input class="tf-input" type="password" name="password_confirmation" id="password_confirmation" required autocomplete="new-password">
+                        <button type="button" class="tf-pass__toggle" data-tf-toggle-pass="password_confirmation" aria-label="Prikaži lozinku"><i class='bx bx-show'></i></button>
+                    </div>
+                </div>
+
+                <button type="submit" class="tf-btn tf-btn--forest tf-btn--block">Sačuvaj novu lozinku</button>
+            </form>
         </div>
-    </div>
+    </main>
 </div>
 @endsection
-

@@ -70,7 +70,7 @@ class PostsController extends Controller
         $posts->image = $imageName;
         $posts->save();
 
-        return back()->with('success', 'Post created successfully.');
+        return redirect()->route('admin.posts.index')->with('success', 'Objava je objavljena.');
     }
 
     /**
@@ -135,7 +135,7 @@ class PostsController extends Controller
 
         $post->save();
 
-        return redirect()->route('admin.posts.index')->with('success', 'Post updated successfully.');
+        return redirect()->route('admin.posts.index')->with('success', 'Izmene su sačuvane.');
     }
 
     /**
@@ -148,6 +148,6 @@ class PostsController extends Controller
     {
         $post = \App\Models\Post::findOrFail($id);
         $post->delete();
-        return back()->with('success', 'Post deleted successfully.');
+        return back()->with('success', 'Objava je obrisana.');
     }
 }

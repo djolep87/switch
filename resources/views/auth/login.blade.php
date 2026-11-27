@@ -1,81 +1,61 @@
 @extends('layouts.master')
 
-@section('title', 'Ulogujte se')
+@section('title', 'Prijava — Trange Frange')
+@section('no_footer', '1')
 
 @section('content')
-<div class="wrapper">
-   <div class="container">
-    <div class="section-authentication-signin d-flex align-items-center justify-content-center my-5 my-lg-0">
-        <div class="row row-cols-1 row-cols-xl-2">
-            <div class="col mx-auto">
-                <div class="card">
-                    <div class="card-body">
-                        <div class="border p-4 rounded">
-                            <div class="text-center">
-                                <h3 class="">Ulogujte se</h3>
-                                <p>Jos uvek nemate nalog? <a href="/register">Kreirajte nalog ovde</a>
-                                </p>
-                            </div>
-                            {{-- <div class="d-grid">
-                                <a class="btn my-4 shadow-sm btn-white" href="javascript:;"> <span class="d-flex justify-content-center align-items-center">
-                                    <img class="me-2" src="assets/images/icons/search.svg" width="16" alt="Image Description">
-                                    <span>Ulogujte se preko Google-a</span>
-                                    </span>
-                                </a> <a href="javascript:;" class="btn btn-white"><i class="bx bxl-facebook"></i>Ulogujte se preko Facebook-a</a>
-                            </div>
-                            <div class="login-separater text-center mb-4"> <span>ILI ULOGUJTE SE PREKO EMAIL-a</span>
-                                <hr/>
-                            </div> --}}
-                            <div class="form-body">
-                                <form method="POST" action="{{ route('login') }}" class="row g-3">
-                                    @csrf
-                                    <div class="col-12">
-                                        <label for="inputEmailAddress" class="form-label">Email Adresa</label>
-                                        <input type="email" class="form-control" name="email" id="inputEmailAddress" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="Email Adresa">
-                                    </div>
-                                    @error('email')
-                                        <div class="alert alert-warning mt-2">
-                                            {{ $message }} <br>
-                                        </div>
-                                    @enderror
-                                    <div class="col-12">
-                                        <label for="inputChoosePassword" class="form-label">Lozinka</label>
-                                        <div class="input-group" id="show_hide_password">
-                                            <input type="password" class="form-control border-end-0" id="inputChoosePassword" name="password" required autocomplete="current-password" placeholder="Lozinka">
-                                            <a href="javascript:;" class="input-group-text bg-transparent" id="togglePassword">
-                                                <i class='bx bx-hide' id="toggleIcon"></i>
-                                            </a>
-                                        </div>
-                                        @error('password')
-                                            <div class="alert alert-warning mt-2">
-                                                {{ $message }} <br>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-check form-switch">
-                                            {{-- <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked> --}}
-                                            {{-- <label class="form-check-label" for="flexSwitchCheckChecked">Zapamti me</label> --}}
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 text-end">	<a href="{{route('password.request')}}">Zaboravili ste lozinku ?</a>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="d-grid">
-                                            <button type="submit" class="btn btn-primary"><i class="bx bxs-lock-open"></i>{{ __('Ulogujte se') }}</button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
+<div class="tf-auth">
+    @include('partials.auth-aside', [
+        'title' => 'Dobro došao nazad.',
+        'lead'  => 'Prijavi se da vidiš ponude, poruke i oglase koje pratiš.',
+    ])
+
+    <main class="tf-auth__main">
+        <div class="tf-auth__box">
+            <h1>Prijava</h1>
+            <p class="tf-auth__lead">Nemaš nalog? <a href="{{ route('register') }}">Napravi ga za minut</a></p>
+
+            @if (session('status'))
+                <div class="tf-alert tf-alert--success" role="status" style="margin-bottom:18px"><i class='bx bx-check-circle'></i><span>{{ session('status') }}</span></div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}" class="tf-form" novalidate>
+                @csrf
+
+                @if ($errors->any())
+                    <div class="tf-alert tf-alert--danger" role="alert">
+                        <i class='bx bx-error-circle'></i>
+                        <span>{{ $errors->first('email') ?: $errors->first('password') ?: $errors->first() }}</span>
+                    </div>
+                @endif
+
+                <div class="tf-field">
+                    <label class="tf-label" for="email">Email adresa</label>
+                    <input class="tf-input @error('email') is-invalid @enderror" type="email" name="email" id="email"
+                           value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="ime@primer.rs">
+                </div>
+
+                <div class="tf-field">
+                    <label class="tf-label" for="password">Lozinka</label>
+                    <div class="tf-pass">
+                        <input class="tf-input @error('password') is-invalid @enderror" type="password" name="password" id="password"
+                               required autocomplete="current-password">
+                        <button type="button" class="tf-pass__toggle" data-tf-toggle-pass="password" aria-label="Prikaži lozinku"><i class='bx bx-show'></i></button>
                     </div>
                 </div>
-            </div>
+
+                <div class="tf-auth__between">
+                    <a class="tf-auth__forgot" href="{{ route('password.request') }}">Zaboravio si lozinku?</a>
+                </div>
+
+                <label class="tf-check">
+                    <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                    <span>Zapamti me na ovom uređaju</span>
+                </label>
+
+                <button type="submit" class="tf-btn tf-btn--forest tf-btn--block">Prijavi se</button>
+            </form>
         </div>
-        <!--end row-->
-    </div>
-</div> 
+    </main>
 </div>
-
-
 @endsection

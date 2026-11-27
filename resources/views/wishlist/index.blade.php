@@ -1,110 +1,70 @@
 @extends('layouts.master')
 
-@section('title', 'Moj nalog')
+@section('title', 'Oglasi koje pratim — Trange Frange')
 
 @section('content')
-    <div class="container">
-        <h3 class="d-none">Account</h3>
-        <div class="card prod-card">
-            <div class="card-body prod-card">
-                <div class="row">
-                    <!-- Sidebar -->
-                    <div class="col-lg-4">
-                        <div class="card shadow-none mb-3 mb-lg-0 border rounded-0">
-                            <div class="card-body">
-                                <div class="list-group list-group-flush">
-                                    <a href="/dashboard" class="list-group-item d-flex justify-content-between align-items-center">
-                                        Dashboard <i class='bx bx-tachometer fs-5'></i>
-                                    </a>
-                                    <a href="/offers" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
-                                        Ponude <i class='bx bx-refresh fs-5'></i>
-                                    </a>
-                                    <a href="/sendOffers" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
-                                        Moji zahtevi <i class='bx bx-refresh fs-5'></i>
-                                    </a>
-                                    <a href="/wishlist" class="list-group-item active d-flex justify-content-between align-items-center">
-                                        Oglasi koje pratim <i class='bx bx-heart fs-5'></i>
-                                    </a>
-                                    <a href="/auth.edit/{{ auth()->user()->id }}" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
-                                        Uredi Profil <i class='bx bx-user-circle fs-5'></i>
-                                    </a>
-                                    <a href="{{ route('logout') }}" class="list-group-item d-flex justify-content-between align-items-center bg-transparent"
-                                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                        {{ __('Izlogujte se') }} <i class='bx bx-log-out fs-5'></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<div class="tf-page">
+    <div class="tf-wrap tf-account">
+        @include('partials.account-nav', ['active' => 'wishlist'])
 
-                    <!-- Main Content -->
-                    <div class="col-lg-8">
-                        <div class="card shadow-none mb-0">
-                            <div class="card-body prod-card">
-                                <div class="table-responsive">
-                                    <table class="table">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th>ID</th>
-                                                <th>Slika</th>
-                                                <th>Naziv</th>
-                                                <th>Uredi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse ($wishlists as $item)
-                                                @php
-                                                    $wishlistImages = $item->products?->images ? explode(',', $item->products->images) : [];
-                                                @endphp
-                                                <tr>
-                                                    <td>#{{ $item->id }}</td>
-                                                    <td>
-                                                        <div>
-                                                            <a href="{{ route('products.show', $item->products->id ?? '') }}">
-                                                                <img src="{{ asset('storage/Product_images/' . ($wishlistImages[0] ?? 'noimage.jpg')) }}"
-                                                                     class="img-fluid rounded-5"
-                                                                     style="width: 50px; height: 50px;"
-                                                                     alt="Slika proizvoda">
-                                                            </a>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        @if ($item->products)
-                                                            <a href="{{ route('products.show', $item->products->id) }}">
-                                                                {{ $item->products->name }}
-                                                            </a>
-                                                        @else
-                                                            <p>Oglas više ne postoji!</p>
-                                                        @endif
-                                                    </td>
-                                                    <td>
-                                                        <form action="{{ route('wishlist.destroy', $item->id) }}" method="POST" id="formDelete-{{ $item->id }}">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <a title="Obriši" class="deleteButton" data-id="{{ $item->id }}" href="#">
-                                                                <img style="width: 16px" src="{{ asset('assets/images/delete.svg') }}" alt="Delete">
-                                                            </a>
-                                                        </form>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="4" class="text-center">
-                                                        <div class="alert alert-info" role="alert">
-                                                            <p>Lista želja je prazna!</p>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <main>
+            <header class="tf-page-head">
+                <div>
+                    <h1>Oglasi koje pratim</h1>
+                    <p>Stvari koje si sačuvao srcem. Ovde ih lako pronađeš kad budeš spreman za razmenu.</p>
                 </div>
-                <!--end row-->
-            </div>
-        </div>
+            </header>
+
+            @if ($wishlists->count())
+                <div class="tf-pgrid">
+                    @foreach ($wishlists as $item)
+                        @php
+                            $p = $item->products;
+                            $imgs = ($p && $p->images) ? array_values(array_filter(array_map('trim', explode(',', $p->images)))) : [];
+                            $img = ($imgs && $imgs[0] !== 'noimage.jpg') ? '/storage/Product_images/' . $imgs[0] : null;
+                        @endphp
+                        <article class="tf-pcard">
+                            @if ($p)
+                                <a class="tf-pcard__media" href="{{ route('products.show', $p->id) }}">
+                                    @if ($img)<img src="{{ $img }}" alt="{{ $p->name }}" loading="lazy">@else<span class="tf-pcard__noimg"><i class='bx bx-image'></i></span>@endif
+                                    @if ($p->condition)<span class="tf-pcard__cond">{{ $p->condition }}</span>@endif
+                                </a>
+                            @else
+                                <span class="tf-pcard__media"><span class="tf-pcard__noimg"><i class='bx bx-block'></i></span></span>
+                            @endif
+
+                            <form action="{{ route('wishlist.destroy', $item->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="tf-heart" title="Prestani da pratiš" aria-label="Prestani da pratiš oglas">
+                                    <i class='bx bxs-heart'></i>
+                                </button>
+                            </form>
+
+                            <div class="tf-pcard__body">
+                                @if ($p)
+                                    <a class="tf-pcard__title" href="{{ route('products.show', $p->id) }}">{{ $p->name }}</a>
+                                    <div class="tf-pcard__meta">
+                                        @if ($p->user)<span><i class='bx bx-map'></i> {{ $p->user->city }}</span>@endif
+                                        @if (($p->status ?? 'active') !== 'active')<span class="tf-status tf-status--muted">Razmenjen</span>@endif
+                                    </div>
+                                @else
+                                    <span class="tf-pcard__title">Oglas više ne postoji</span>
+                                    <span class="tf-hint">Vlasnik je uklonio oglas.</span>
+                                @endif
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="tf-empty">
+                    <i class='bx bx-heart'></i>
+                    <h3>Još ne pratiš nijedan oglas</h3>
+                    <p>Klikni na srce na oglasu koji ti se dopada i on će se sačuvati ovde.</p>
+                    <a href="/" class="tf-btn tf-btn--forest"><i class='bx bx-search'></i> Pogledaj oglase</a>
+                </div>
+            @endif
+        </main>
     </div>
+</div>
 @endsection

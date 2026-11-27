@@ -1,433 +1,276 @@
 @extends('layouts.master')
 
-@section('title', 'Moji zahtevi')
+@section('title', 'Moji zahtevi — Trange Frange')
 
 @section('content')
+@php
+    $visibleOffers = $sendoffers->filter(function ($o) { return (int) $o->sendoffer_archived !== 1; });
+    $statusOf = function ($s) {
+        switch ((int) $s) {
+            case 1: return ['active', 'accepted', 'Prihvaćena'];
+            case 2: return ['closed', 'rejected', 'Odbijena'];
+            case 3: return ['closed', 'done', 'Razmena obavljena'];
+            case 4: return ['closed', 'canceled', 'Razmena nije uspela'];
+            default: return ['pending', 'pending', 'Čeka odgovor'];
+        }
+    };
+    $counts = ['pending' => 0, 'active' => 0, 'closed' => 0];
+    foreach ($visibleOffers as $o) { $counts[$statusOf($o->sendaccepted)[0]]++; }
+    $firstImage = function ($product) {
+        if (!$product || !$product->images) return null;
+        $imgs = array_values(array_filter(array_map('trim', explode(',', $product->images))));
+        return ($imgs && $imgs[0] !== 'noimage.jpg') ? '/storage/Product_images/' . $imgs[0] : null;
+    };
+@endphp
 
-    <div class="container">
-        <h3 class="d-none">Account</h3>
-        <div class="card prod-card">
-            <div class="card-body prod-card">
-                <div class="row">
-                    <div class="col-lg-4">
-                        <div class="card shadow-none mb-3 mb-lg-0 border">
-                            <div class="card-body">
-                                <div class="list-group list-group-flush"> 
-                                    <a href="/dashboard" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Dashboard <i class='bx bx-tachometer fs-5'></i></a>
-                                    <a href="/offers" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Ponude<i class='bx bx-refresh fs-5'></i></a>
-                                    <a href="/sendOffers" class="list-group-item active d-flex justify-content-between align-items-center">Moji zahtevi <i class='bx bx-refresh fs-5'></i></a>
-                                    <a href="/wishlist" class="list-group-item d-flex justify-content-between align-items-center">Oglasi koje pratim <i class='bx bx-heart fs-5'></i></a>
-                                    {{-- <a href="account-addresses.html" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Addresses <i class='bx bx-home-smile fs-5'></i></a>
-                                         <a href="account-payment-methods.html" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Payment Methods <i class='bx bx-credit-card fs-5'></i></a> --}}
-                                    <a href="/auth.edit/{{ auth()->user()->id }}" class="list-group-item d-flex justify-content-between align-items-center bg-transparent">Uredi Profil <i class='bx bx-user-circle fs-5'></i></a>
-                                    <a href="{{ route('logout') }}" class="list-group-item d-flex justify-content-between align-items-center bg-transparent" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"> {{ __('Izlogujte se') }}<i class='bx bx-log-out fs-5'></i></a>
+<div class="tf-page">
+    <div class="tf-wrap tf-account">
+        @include('partials.account-nav', ['active' => 'sendOffers'])
+
+        <main>
+            <header class="tf-page-head">
+                <div>
+                    <h1>Moji zahtevi</h1>
+                    <p>Ponude koje si poslao drugima.</p>
+                </div>
+                @if ($visibleOffers->count())
+                    <div class="tf-tabs" role="tablist" data-tf-filter="#tfDeals">
+                        <button type="button" class="is-active" data-filter="all">Sve <span class="tf-tabs__n">{{ $visibleOffers->count() }}</span></button>
+                        <button type="button" data-filter="pending">Na čekanju <span class="tf-tabs__n">{{ $counts['pending'] }}</span></button>
+                        <button type="button" data-filter="active">U toku <span class="tf-tabs__n">{{ $counts['active'] }}</span></button>
+                        <button type="button" data-filter="closed">Završene <span class="tf-tabs__n">{{ $counts['closed'] }}</span></button>
+                    </div>
+                @endif
+            </header>
+
+            <div id="tfDeals">
+                @forelse ($visibleOffers as $offer)
+                    @php
+                        [$group, $statusClass, $statusLabel] = $statusOf($offer->sendaccepted);
+
+                        // Da li je ova ponuda u razmeni
+                        $thisOfferInExchange = in_array((int) $offer->accepted, [1, 3]) || in_array((int) $offer->sendaccepted, [1, 3]);
+
+                        // Da li su oba oglasa već u nekoj drugoj razmeni
+                        $productsInOtherExchanges = false;
+                        if (!$thisOfferInExchange && $offer->product && $offer->sendproduct) {
+                            $productsInOtherExchanges = \DB::table('offers')
+                                ->where('id', '!=', $offer->id)
+                                ->where(function ($query) use ($offer) {
+                                    $query->where(function ($q) use ($offer) {
+                                        $q->where('product_id', $offer->product_id)->where('sendproduct_id', $offer->sendproduct_id);
+                                    })->orWhere(function ($q) use ($offer) {
+                                        $q->where('product_id', $offer->sendproduct_id)->where('sendproduct_id', $offer->product_id);
+                                    });
+                                })
+                                ->where(function ($query) {
+                                    $query->whereIn('accepted', [1, 3])->orWhereIn('sendaccepted', [1, 3]);
+                                })
+                                ->exists();
+                        }
+                        $shouldDisable = !$thisOfferInExchange && $productsInOtherExchanges;
+
+                        $to = optional($offer->product)->user;
+                        $toName = $offer->acceptorName ?: (optional($to)->firstName ?? 'Korisnik');
+                        $theirImg = $firstImage($offer->product);
+                        $myImg = $firstImage($offer->sendproduct);
+                    @endphp
+
+                    <article class="tf-card tf-deal {{ $shouldDisable ? 'is-blocked' : '' }}" data-status="{{ $group }}">
+                        <header class="tf-deal__head">
+                            <div class="tf-deal__who">
+                                <span class="tf-account-nav__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($toName, 0, 1)) }}</span>
+                                <div>
+                                    <strong>Zahtev za {{ $toName }}</strong>
+                                    <span>{{ optional($offer->created_at)->format('d.m.Y. \u H:i') }}</span>
                                 </div>
                             </div>
+                            <span class="tf-status tf-status--{{ $statusClass }}">{{ $statusLabel }}</span>
+                        </header>
+
+                        @if ($shouldDisable)
+                            <div class="tf-alert tf-alert--warning">
+                                <i class='bx bx-info-circle'></i>
+                                <span><strong>Ovi oglasi su već u drugoj razmeni.</strong> Ponudu možeš samo da obrišeš.</span>
+                            </div>
+                        @endif
+
+                        <div class="tf-deal__swap">
+                            @if ($offer->sendproduct)
+                                <a class="tf-deal__item" href="{{ route('products.show', $offer->sendproduct->id) }}">
+                                    @if ($myImg)<img src="{{ $myImg }}" alt="" loading="lazy">@else<span class="tf-deal__noimg"><i class='bx bx-image'></i></span>@endif
+                                    <span><span class="tf-deal__label">Nudiš</span><span class="tf-deal__name">{{ $offer->sendproduct->name }}</span></span>
+                                </a>
+                            @else
+                                <div class="tf-deal__item">
+                                    <span class="tf-deal__noimg"><i class='bx bx-block'></i></span>
+                                    <span><span class="tf-deal__label">Nudiš</span><span class="tf-deal__name">Oglas više ne postoji</span></span>
+                                </div>
+                            @endif
+
+                            <span class="tf-deal__arrow" aria-hidden="true"><i class='bx bx-transfer-alt'></i></span>
+
+                            @if ($offer->product)
+                                <a class="tf-deal__item" href="{{ route('products.show', $offer->product->id) }}">
+                                    @if ($theirImg)<img src="{{ $theirImg }}" alt="" loading="lazy">@else<span class="tf-deal__noimg"><i class='bx bx-image'></i></span>@endif
+                                    <span><span class="tf-deal__label">Za</span><span class="tf-deal__name">{{ $offer->product->name }}</span></span>
+                                </a>
+                            @else
+                                <div class="tf-deal__item">
+                                    <span class="tf-deal__noimg"><i class='bx bx-block'></i></span>
+                                    <span><span class="tf-deal__label">Za</span><span class="tf-deal__name">Oglas više ne postoji</span></span>
+                                </div>
+                            @endif
                         </div>
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="card shadow-none mb-0">
-                            <div class="card-body prod-card">
-                                <div class="table-responsive">
-                                    <div class="container">
-                                        <div class="product-more-info">
-                                            <h6 class="text-center">Moji zahtevi</h6>
-                                            <div class="tab-content pt-3">
-                                                @foreach ($sendoffers as $sendoffer)
-                                                    @if (!$sendoffer->sendoffer_archived == 1)
-                                                        @php
 
-                                                            if ($sendoffer->sendproduct !== null && null !== $sendoffer->sendproduct->images) {
-                                                                $sendofferImages = explode(',',$sendoffer->sendproduct->images, );
-                                                            }
-                                                        @endphp
+                        @if (in_array((int) $offer->sendaccepted, [1, 3]))
+                            <div class="tf-deal__contact">
+                                <span><i class='bx bx-user'></i> {{ $toName }}</span>
+                                @if ($to && $to->phone)
+                                    <span><i class='bx bx-phone'></i> <a href="tel:{{ preg_replace('/[^\d+]/', '', $to->phone) }}">{{ $to->phone }}</a></span>
+                                @endif
+                                @if ($to && $to->city)
+                                    <span><i class='bx bx-map'></i> {{ $to->city }}</span>
+                                @endif
+                                @if ($offer->product)
+                                    <a href="/messages/{{ $offer->product->user_id }}/{{ $offer->id }}" class="tf-btn tf-btn--forest tf-btn--sm" style="margin-left:auto">
+                                        <i class='bx bx-message-rounded'></i> Poruke
+                                    </a>
+                                @endif
+                            </div>
+                        @endif
 
-                                                        @php
+                        <footer class="tf-deal__foot">
+                            @if ($shouldDisable)
+                                <span class="tf-hint">Dostupno je samo brisanje zahteva.</span>
+                                <div class="tf-deal__actions">
+                                    <form action="{{ route('offers.destroy', $offer->id) }}" method="POST" data-tf-confirm="Zahtev će biti obrisan." data-tf-confirm-title="Obrisati zahtev?">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="tf-btn tf-btn--danger tf-btn--sm"><i class='bx bx-trash'></i> Obriši zahtev</button>
+                                    </form>
+                                </div>
 
-                                                            if ($sendoffer->product !== null && null !== $sendoffer->product->images) {
-                                                                $images = explode(',', $sendoffer->product->images);   
-                                                            }
-                                                        @endphp
-                                                        @php
-                                                            // Check if this specific offer is in exchange
-                                                            $thisOfferInExchange = ($sendoffer->accepted == 1 || $sendoffer->accepted == 3 || $sendoffer->sendaccepted == 1 || $sendoffer->sendaccepted == 3);
-                                                            
-                                                            // Check if the products in this offer are involved in OTHER exchanges
-                                                            $productsInOtherExchanges = false;
-                                                            if (!$thisOfferInExchange && $sendoffer->product && $sendoffer->sendproduct) {
-                                                                // Check if BOTH products in this offer are involved in the SAME other exchange
-                                                                $productsInOtherExchanges = \DB::table('offers')
-                                                                    ->where('id', '!=', $sendoffer->id)
-                                                                    ->where(function($query) use ($sendoffer) {
-                                                                        // Check if both products are in the same offer (either direction)
-                                                                        $query->where(function($subQuery) use ($sendoffer) {
-                                                                            $subQuery->where('product_id', $sendoffer->product_id)
-                                                                                    ->where('sendproduct_id', $sendoffer->sendproduct_id);
-                                                                        })->orWhere(function($subQuery) use ($sendoffer) {
-                                                                            $subQuery->where('product_id', $sendoffer->sendproduct_id)
-                                                                                    ->where('sendproduct_id', $sendoffer->product_id);
-                                                                        });
-                                                                    })
-                                                                    ->where(function($query) {
-                                                                        $query->whereIn('accepted', [1, 3])
-                                                                              ->orWhereIn('sendaccepted', [1, 3]);
-                                                                    })
-                                                                    ->exists();
-                                                            }
-                                                            
-                                                            $shouldDisable = !$thisOfferInExchange && $productsInOtherExchanges;
-                                                        @endphp
-                                                        <div class="product-grid border-1 {{ $shouldDisable ? 'disabled-exchange' : '' }}">
-                                                            @if ($shouldDisable)
-                                                                <div class="alert alert-warning text-center mb-2" role="alert">
-                                                                    <strong>Oglas je u procesu razmene!</strong><br>
-                                                                    <small>Ovaj oglas je već prihvaćen za razmenu i nije dostupan za dodatne zahteve.</small>
-                                                                </div>
-                                                            @endif
-                                                            <div
-                                                                class="row row-cols-2 row-cols-md-2 row-cols-lg-2 row-cols-xl-2 position-relative">
-                                                                <div class="col">
-                                                                    <p class="text-center">Moj oglas</p>
-                                                                    <div class="card rounded-0 product-card {{ $shouldDisable ? 'opacity-50' : '' }}">
-                                                                        <div class="card-header bg-transparent border-bottom-0">
-                                                                            <div class="d-flex align-items-center justify-content-end gap-3">
-                                                                                <a href="javascript:;"></a>
-                                                                                <a href="javascript:;"></a>
-                                                                            </div>
-                                                                        </div>
-                                                                        @if ($sendoffer->sendproduct)
-                                                                            <a href="{{ route('products.show', $sendoffer->sendproduct->id) }}"><img src="/storage/Product_images/{{ $sendofferImages[0] }}" class="rounded = 9 card-img-top "alt=""></a>         
-                                                                            <!-- dobijeni artikal za zamenu -->
-                                                                        @else
-                                                                            <img src="/storage/Product_images/noimage.jpg" class="rounded = 9 card-img-top" alt=""> 
-                                                                        @endif
-                                                                        <div class="card-body prod-card">
-                                                                            <div class="product-info">
-                                                                                <a href="javascript:;"></a>
+                            @elseif ((int) $offer->sendaccepted === 0)
+                                <span class="tf-hint">
+                                    @if ($offer->sendproduct && $offer->product) {{ $toName }} još nije odgovorio na zahtev.
+                                    @else Jedan od oglasa više ne postoji.
+                                    @endif
+                                </span>
+                                <div class="tf-deal__actions">
+                                    <form action="{{ route('offers.destroy', $offer->id) }}" method="POST"
+                                          data-tf-confirm="Zahtev za razmenu će biti povučen." data-tf-confirm-title="Otkazati zahtev?" data-tf-confirm-button="Otkaži zahtev">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="tf-btn tf-btn--danger tf-btn--sm"><i class='bx bx-x'></i> Otkaži zahtev</button>
+                                    </form>
+                                </div>
 
-                                                                                <a href="javascript:;">
-                                                                                    @if ($sendoffer->sendproduct)
-                                                                                        <a href="javascript:;">
-                                                                                            <h6 class="product-name mb-2 text-center">
-                                                                                                {{ $sendoffer->sendproduct->name }}
-                                                                                            </h6>
-                                                                                        </a>
-                                                                                    @else
-                                                                                        <p>Oglas više ne postoji!</p>
-                                                                                    @endif
-                                                                                </a>
+                            @elseif ((int) $offer->sendaccepted === 1)
+                                @if ($offer->product)
+                                    <span class="tf-deal__question">Da li je razmena obavljena?</span>
+                                    <div class="tf-deal__actions">
+                                        <form action="{{ url('offers.canceled_sendoffer', $offer->id) }}" method="POST"
+                                              data-tf-confirm="Razmena će biti označena kao neuspešna." data-tf-confirm-title="Razmena nije uspela?" data-tf-confirm-button="Da, nije uspela">
+                                            @csrf
+                                            <input type="hidden" name="accepted" value="4">
+                                            <button type="submit" class="tf-btn tf-btn--line tf-btn--sm">Nije uspela</button>
+                                        </form>
+                                        <form action="{{ url('offers.confirmation_sendoffer', $offer->id) }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="accepted" value="3">
+                                            <input type="hidden" name="struja" value="{{ $offer->product->struja }}">
+                                            <input type="hidden" name="voda" value="{{ $offer->product->voda }}">
+                                            <input type="hidden" name="co2" value="{{ $offer->product->co2 }}">
+                                            <button type="submit" class="tf-btn tf-btn--success tf-btn--sm"><i class='bx bx-check-double'></i> Da, obavljena</button>
+                                        </form>
+                                    </div>
+                                @else
+                                    <span class="tf-hint">Oglas druge strane više ne postoji.</span>
+                                    <div class="tf-deal__actions">
+                                        <form action="{{ route('offers.sendoffer_archived', $offer->id) }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="sendoffer_archived" value="1">
+                                            <button type="submit" class="tf-btn tf-btn--line tf-btn--sm"><i class='bx bx-archive-in'></i> Ukloni sa liste</button>
+                                        </form>
+                                    </div>
+                                @endif
 
-                                                                                @if ($sendoffer->sendaccepted == 1 || $sendoffer->sendaccepted == 3)
-                                                                                    <hr>
-                                                                                    <div class="d-flex align-items-center">
-                                                                                        
-                                                                                        <div class="mb-1 product-price">
-                                                                                            <img width="16px" src="/assets/images/avatar.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->user->firstName ?? 'no client' }}
-                                                                                            <br>   
-                                                                                            <img width="16px" src="/assets/images/phone.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->user->phone ?? 'no client' }}
-                                                                                             <br>   
-                                                                                            <img width="16px" src="/assets/images/location.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->user->city ?? 'no client' }}
-                                                                                        </div>
-                                                                                        <div class="cursor-pointer ms-auto"> </div>
-                                                                                    </div>
-                                                                                @endif
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <img src="/assets/images/arrow.png" class="arrow-image-swap">
-                                                                   
-                                                                <div class="col">
-                                                                    <p class="text-center">
-                                                                        {{ $sendoffer->acceptorName }}</p>
-                                                                    <div class="card rounded-0 product-card {{ $shouldDisable ? 'opacity-50' : '' }}">
-                                                                        <div class="card-header bg-transparent border-bottom-0">
-                                                                             <div class="d-flex align-items-center justify-content-end gap-3">
-                                                                                <a href="javascript:;"></a>
-                                                                                <a href="javascript:;"></a>
-                                                                            </div> 
-                                                                        </div>
+                            @else
+                                <span class="tf-hint">
+                                    @if ((int) $offer->sendaccepted === 2) {{ $toName }} je odbio zahtev.
+                                    @elseif ((int) $offer->sendaccepted === 3) Razmena je obavljena. Oceni korisnika.
+                                    @else Razmena nije uspela. Oceni korisnika.
+                                    @endif
+                                </span>
+                                <div class="tf-deal__actions">
+                                    @if (in_array((int) $offer->sendaccepted, [3, 4]) && $offer->product)
+                                        <button type="button" class="tf-btn tf-btn--forest tf-btn--sm" data-bs-toggle="modal" data-bs-target="#rateModal{{ $offer->id }}">
+                                            <i class='bx bx-star'></i> Oceni korisnika
+                                        </button>
+                                    @endif
+                                    <form action="{{ route('offers.sendoffer_archived', $offer->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="sendoffer_archived" value="1">
+                                        <button type="submit" class="tf-btn tf-btn--line tf-btn--sm"><i class='bx bx-archive-in'></i> Ukloni sa liste</button>
+                                    </form>
+                                </div>
+                            @endif
+                        </footer>
+                    </article>
 
-                                                                        @if ($sendoffer->product)
-                                                                            <a href="{{ route('products.show', $sendoffer->product->id) }}"><img src="/storage/Product_images/{{ $images[0] }}" class="rounded = 9 card-img-top" alt=""></a>    
-                                                                            <!-- artikal za zamenu -->
-                                                                        @else
-                                                                            <img src="/storage/Product_images/noimage.jpg" class="rounded = 9 card-img-top"alt="">    
-                                                                        @endif
-
-                                                                        <div class="card-body prod-card">
-                                                                            <div class="product-info">
-                                                                                <a href="javascript:;"></a>                                                                              
-                                                                                <a href="javascript:;">
-                                                                                    @if ($sendoffer->product)
-                                                                                        <a href="javascript:;">
-                                                                                            <h6 class="product-name mb-2 text-center">
-                                                                                                {{ $sendoffer->product->name }}
-                                                                                            </h6>
-                                                                                        </a>
-                                                                                    @else
-                                                                                        <p>Oglas više ne postoji!</p>
-                                                                                    @endif
-                                                                                </a>
-                                                                                @if ($sendoffer->sendaccepted == 1 || $sendoffer->sendaccepted == 3)
-                                                                                    <hr>
-                                                                                    <div class="d-flex align-items-center">
-                                                                                        
-                                                                                        <div class="mb-1 product-price">
-                                                                                            <img width="16px" src="/assets/images/avatar.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->acceptorName }}
-                                                                                            <br>
-                                                                                            <img width="16px" src="/assets/images/phone.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->product->user->phone ?? 'no client' }}
-                                                                                            <br>
-                                                                                            <img width="16px" src="/assets/images/location.svg" alt="" srcset="">
-                                                                                                {{ $sendoffer->user->city ?? 'no client' }}
-                                                                                        </div>
-                                                                                        <div class="cursor-pointer ms-auto"></div>
-                                                                                    </div>
-                                                                                    @if($sendoffer->product && $sendoffer->product->user_id != auth()->id())
-                                                                                        <div class="mt-2">
-                                                                                            <a href="/messages/{{ $sendoffer->product->user_id }}/{{ $sendoffer->id }}" class="btn btn-primary btn-sm">
-                                                                                                <i class="bx bx-message"></i> Pošalji poruku
-                                                                                            </a>
-                                                                                        </div>
-                                                                                    @endif
-                                                                                @endif
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="product-action mt-2">
-                                                            <div class="d-grid gap-2">
-                                                                @if ($shouldDisable)
-                                                                    {{-- Show only delete option for offers not in exchange --}}
-                                                                    <div class="alert alert-info text-center mb-2" role="alert">
-                                                                        <small>Oglas je u procesu razmene - dostupno je samo brisanje</small>
-                                                                    </div>
-                                                                    <form class="d-grid gap-2 p-0 m-0" action="{{ route('offers.destroy', $sendoffer->id) }}" method="POST">
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('delete') }}
-                                                                        <button style="border:none; transparent:none;" type="submit" class="btn btn-outline-danger btn-sm">
-                                                                            <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">
-                                                                            Obriši oglas
-                                                                        </button>
-                                                                    </form>
-                                                                @elseif ($sendoffer->sendaccepted == 0)
-                                                                    @if (!$sendoffer->sendproduct || !$sendoffer->product)
-                                                                        <form class="d-grid gap-2  p-0 m-0" action="{{ route('offers.destroy', $sendoffer->id) }}" method="POST">
-                                                                            {{ csrf_field() }}
-                                                                            {{ method_field('delete') }}
-                                                                            <button style="border:none; transparent:none;" type="submit">
-                                                                                <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">  
-                                                                            </button>
-                                                                        </form>
-                                                                    @else
-                                                                        <div class="alert alert-info text-center" role="alert">
-                                                                            Zahtev na čekanju!
-                                                                        </div>
-                                                                    @endif
-                                                                    <div class="text-center">
-                                                                       <form action="{{ route('offers.destroy', $sendoffer->id) }}" method="POST" style="display: inline;">
-                                                                            @csrf
-                                                                            @method('delete')
-                                                                            <button type="submit" style="
-                                                                                border: none;
-                                                                                background: none;
-                                                                                padding: 0;
-                                                                                margin: 0;
-                                                                                display: inline-flex;
-                                                                                align-items: center;
-                                                                                gap: 6px;
-                                                                                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                                                                                font-size: 16px;
-                                                                                color: #ff3b30;
-                                                                                font-weight: 400;
-                                                                                cursor: pointer;
-                                                                                transition: opacity 0.2s ease;
-                                                                            " onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                                                                                <img src="/assets/images/incorrect.svg" alt="Otkaži" style="width: 17px; height: 17px; margin-top: 1px;">
-                                                                                Otkaži zahtev
-                                                                            </button>
-                                                                        </form>
-
-                                                                    </div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        @if ($sendoffer->sendaccepted == 1)
-                                                            @if ($sendoffer->product)
-                                                                Da li je uspešna zamena?
-                                                                <div class="row">
-                                                                    <form class="d-grid gap-2 col-6 p-0 m-0" action="{{ url('offers.confirmation_sendoffer', $sendoffer->id) }}" method="POST">
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('post') }}
-                                                                        <input type="hidden" name="accepted" value="3">
-                                                                        <input type="hidden" name="struja" value="{{ $sendoffer->product->struja }}">
-                                                                        <input type="hidden" name="voda" value="{{ $sendoffer->product->voda }}">
-                                                                        <input type="hidden" name="co2" value="{{ $sendoffer->product->co2 }}">
-                                                                        <button class="btn btn-success btn-sm m-0 btn-ecomm" type="submit">DA</button>
-                                                                    </form>
-                                                                    <form class="d-grid gap-2 col-6 p-0 m-0" action="{{ url('offers.canceled_sendoffer', $sendoffer->id) }}" method="post">
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('post') }}
-                                                                        <input type="hidden" name="accepted" value="4">
-                                                                        <button class="btn btn-danger btn-sm m-0 btn-ecomm" type="submit">NE</button>
-                                                                    </form>
-                                                                </div>
-                                                            @else
-                                                                <form class="d-grid gap-2  p-0 m-0 " action="{{ route('offers.sendoffer_archived', $sendoffer->id) }}"
-                                                                    method="POST">
-                                                                    {{ csrf_field() }}
-                                                                    <input type="hidden" name="sendoffer_archived" value="1">
-                                                                    <button style="border:none; transparent:none;" type="submit">
-                                                                       <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">  
-                                                                    </button>
-                                                                </form>
-                                                            @endif
-                                                        @endif
-
-                                                        @if ($sendoffer->sendaccepted == 2)
-                                                            <div class="d-grid gap-2">
-                                                                <div class="alert alert-danger text-center" role="alert">
-                                                                   Zahtev odbijen!
-                                                                </div>
-                                                            </div>
-                                                            <form class="d-grid gap-2  p-0 m-0" action="{{ route('offers.sendoffer_archived', $sendoffer->id) }}" method="POST">
-                                                                {{ csrf_field() }}
-                                                                <input type="hidden" name="sendoffer_archived" value="1">
-                                                                <button style="border:none; transparent:none;" type="submit">
-                                                                    <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">
-                                                                </button>   
-                                                            </form>
-                                                        @endif    
-
-                                                        @if ($sendoffer->sendaccepted == 3)
-                                                            @if ($sendoffer->product)
-                                                                <div class="alert alert-success text-center" role="alert">
-                                                                    Uspešna zamena! Ocenite korisnika.
-                                                                </div>
-                                                                    
-                                                                <div class="row">
-                                                                    <button type="button" class="btn btn-primary col-6" data-bs-toggle="modal" data-bs-target="#exampleModal1{{ $sendoffer->id }}" data-bs-whatever="@mdo">Oceni korisnika</button>
-                                                                    <form class="d-grid gap-2  p-0 m-0 col-6" action="{{ route('offers.sendoffer_archived', $sendoffer->id) }}" method="POST">
-                                                                        {{ csrf_field() }}
-                                                                        <input type="hidden" name="sendoffer_archived" value="1">
-                                                                        <button style="border:none; transparent:none;" type="submit">
-                                                                           <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">
-                                                                        </button>
-                                                                    </form>
-                                                                </div>
-                                                            @endif
-                                                        @endif
-
-                                                        @if ($sendoffer->sendaccepted == 4)
-                                                            <div class="d-grid gap-2">
-                                                                <div class="alert alert-danger text-center" role="alert">
-                                                                    Neuspešna zamena! Ocenite korisnika.
-                                                                </div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <button type="button" class="btn btn-primary col-6" data-bs-toggle="modal" data-bs-target="#exampleModal1{{ $sendoffer->id }}" data-bs-whatever="@mdo">Oceni korisnika</button>
- 
-                                                                <form class="d-grid gap-2  p-0 m-0 col-6" action="{{ route('offers.sendoffer_archived', $sendoffer->id) }}" method="POST">
-                                                                    {{ csrf_field() }}
-                                                                    <input type="hidden" name="sendoffer_archived" value="1">
-                                                                    <button style="border:none; transparent:none;" type="submit">
-                                                                        <img style="width: 16px" src="/assets/images/delete.svg" alt="" srcset="">
-                                                                    </button>
-                                                                </form>
-                                                            </div>
-                                                        @endif
-                                                        <hr>
-                                                    @endif
-
-                                                    @if ($sendoffer->product)
-                                                        <div class="modal fade" id="exampleModal1{{ $sendoffer->id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                                            <div class="modal-dialog">
-                                                                <div class="modal-content">
-                                                                    <div class="modal-header">
-                                                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Napišite komentar
-                                                                        </h1>
-                                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                                    </div>
-  
-                                                                    <div class="modal-body">
-                                                                        <form action="{{ route('comments.store', $sendoffer->id) }}" method="POST" enctype="multipart/form-data">
-                                                                            @csrf
-                                                                            <div class="mb-3">
-                                                                                <label for="recipient-name" class="col-form-label">Vaše ime i prezime</label>
-                                                                                <input disabled type="text" class="form-control rounded-0" name="user_id" value="{{ Auth()->user()->firstName }}  {{ Auth()->user()->lastName }} ">
-                                                                            </div>
-
-                                                                            <div class="mb-3">
-                                                                                <input type="hidden" name="product_user_id" value="{{ $sendoffer->product->user_id ?? 'no client' }}">
-                                                                            </div>
-                                                                            
-                                                                            <div class="mb-3">
-                                                                                <label for="message-text" class="col-form-label">Tekst komentara</label>
-                                                                                <textarea class="form-control rounded-0" name="body" id="example" rows="5">{!! old('body') !!}</textarea>
-                                                                            </div>
-                                                                                   
-                                                                            <div class="modal-footer">
-                                                                                @if (optional(Auth::user())->id)
-                                                                                    @if (Auth::user()->id == $sendoffer->product->user_id)
-                                                                                        <div class="like">
-                                                                                            <button style="transition: none; border: none;" type="button" disabled id="btn" class="like-button mr-2 btn btn-sm btn-outline-primary d-inline font-weight-bold" data-user-id="{{ $sendoffer->product->user_id ?? 'no client' }}">
-                                                                                                <img src="/assets/images/thumbs-up.svg" alt=""> <span id="count" class="like-count">{{ $sendoffer->product->user->likes() }}</span>
-                                                                                            </button>
-
-                                                                                            <button style="transition: none; border: none;" type="button" disabled id="btn" class="dislike-button mr-2 btn btn-sm btn-outline-danger d-inline font-weight-bold" data-user-id="{{ $sendoffer->sendproduct->user_id ?? 'no client' }}">
-                                                                                                <img src="/assets/images/thumbs-down.svg" alt=""> <span id="count" class="dislike-count">{{ $sendoffer->product->user->dislikes() }}</span>
-                                                                                            </button>
-                                                                                        </div>
-                                                                                    @else
-                                                                                        <div class="like">
-                                                                                            <button style="transition: none; border: none;" type="button" class="like-button mr-2 btn btn-sm btn-outline-primary d-inline font-weight-bold" data-user-id="{{ $sendoffer->product->user_id ?? 'no client' }}">
-                                                                                                <img src="/assets/images/thumbs-up.svg" alt="">
-                                                                                                <span class="like-count">{{ $sendoffer->product->user->likes() }}</span>
-                                                                                            </button>
-     
-                                                                                            <button style="transition: none; border: none;" type="button" class="dislike-button mr-2 btn btn-sm btn-outline-danger d-inline font-weight-bold" data-user-id="{{ $sendoffer->product->user_id ?? 'no client' }}">
-                                                                                                <img src="/assets/images/thumbs-down.svg" alt=""> <span class="dislike-count">{{ $sendoffer->product->user->dislikes() }}</span>
-                                                                                            </button>
-                                                                                        </div>
-                                                                                        <br>
-                                                                                    @endif
-                                                                                @endif 
-                                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                                                <button type="submit" id="btn" class="btn btn-primary">Postavi</button>
-                                                                            </div>
-                                                                        </form>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                @endforeach
-                                                @if($sendoffers->isEmpty() || $sendoffer->sendoffer_archived == 1)
-                                                    <div class="alert alert-info text-center" role="alert">
-                                                        Trenutno nemate zahteva za razmenu!
+                    @if (in_array((int) $offer->sendaccepted, [3, 4]) && $offer->product)
+                        @php $rated = $offer->product->user; @endphp
+                        <div class="modal fade tf-modal" id="rateModal{{ $offer->id }}" tabindex="-1" aria-labelledby="rateModalLabel{{ $offer->id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <form action="{{ route('comments.store', $offer->id) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="product_user_id" value="{{ $offer->product->user_id }}">
+                                        <div class="modal-header">
+                                            <h2 class="modal-title" id="rateModalLabel{{ $offer->id }}">Oceni korisnika {{ $toName }}</h2>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+                                        </div>
+                                        <div class="modal-body tf-form">
+                                            @if ($rated && Auth::id() != $offer->product->user_id)
+                                                <div class="tf-field">
+                                                    <span class="tf-label">Kakvo je bilo iskustvo?</span>
+                                                    <div class="tf-rate">
+                                                        <button type="button" class="like-button" data-user-id="{{ $offer->product->user_id }}">
+                                                            <i class='bx bx-like'></i> <span class="like-count">{{ $rated->likes() }}</span>
+                                                        </button>
+                                                        <button type="button" class="dislike-button" data-user-id="{{ $offer->product->user_id }}">
+                                                            <i class='bx bx-dislike'></i> <span class="dislike-count">{{ $rated->dislikes() }}</span>
+                                                        </button>
                                                     </div>
-                                                @endif
+                                                </div>
+                                            @endif
+                                            <div class="tf-field">
+                                                <label class="tf-label" for="rateBody{{ $offer->id }}">Komentar <small>(vidi se na oglasima korisnika)</small></label>
+                                                <textarea class="tf-textarea" name="body" id="rateBody{{ $offer->id }}" rows="4" required maxlength="2000" placeholder="Kako je prošla razmena?">{{ old('body') }}</textarea>
                                             </div>
                                         </div>
-                                    </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="tf-btn tf-btn--line tf-btn--sm" data-bs-dismiss="modal">Otkaži</button>
+                                            <button type="submit" class="tf-btn tf-btn--forest tf-btn--sm">Objavi komentar</button>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
+                    @endif
+                @empty
+                    <div class="tf-empty">
+                        <i class='bx bx-upload'></i>
+                        <h3>Još nisi poslao nijedan zahtev</h3>
+                        <p>Pronađi oglas koji ti se dopada i ponudi svoju stvar zauzvrat.</p>
+                        <a href="/" class="tf-btn tf-btn--forest"><i class='bx bx-search'></i> Pogledaj oglase</a>
                     </div>
+                @endforelse
+                <div class="tf-empty" data-tf-filter-empty hidden>
+                    <i class='bx bx-filter-alt'></i>
+                    <h3>Nema zahteva u ovoj grupi</h3>
                 </div>
-                <!--end row-->
             </div>
-        </div>
+        </main>
     </div>
-
-
+</div>
 @endsection
-@include('sweetalert::alert')

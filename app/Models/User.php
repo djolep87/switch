@@ -100,13 +100,21 @@ class User extends Authenticatable
     }
 
     /**
-     * Get count of unread conversations (unique senders with unread messages)
+     * Broj razgovora (ponuda) u kojima korisnik ima nepročitane poruke.
+     * Rezultat se pamti tokom jednog zahteva jer ga header poziva više puta.
      */
     public function unreadConversationsCount()
     {
-        return $this->receivedMessages()
-            ->where('is_read', false)
-            ->distinct('sender_id')
-            ->count('sender_id');
+        if ($this->unreadConversationsCache === null) {
+            $this->unreadConversationsCache = (int) $this->receivedMessages()
+                ->where('is_read', false)
+                ->distinct()
+                ->count('offer_id');
+        }
+
+        return $this->unreadConversationsCache;
     }
+
+    /** @var int|null */
+    protected $unreadConversationsCache = null;
 }

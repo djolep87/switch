@@ -11,6 +11,8 @@ use App\Models\Wishlist;
 use App\Notifications\AcceptNotifications;
 use App\Notifications\Notifications;
 use App\Notifications\RejectedNotifications;
+use App\Notifications\ExchangeStatusNotification;
+use App\Support\Notify;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
@@ -80,9 +82,30 @@ class OffersController extends Controller
         $request->validate([
             'sendproduct_id' => 'required|exists:products,id',
             'product_id' => 'required|exists:products,id',
-            'acceptor' => 'required|exists:users,id',
-            'acceptorName' => 'required|string|max:255',
-            'acceptorNumber' => 'required|string|max:255',
+        ], [
+            'sendproduct_id.required' => 'Izaberi koju svoju stvar nudiš zauzvrat.',
+        ]);
+
+        $wanted = Product::with('user')->findOrFail($request->product_id);
+        $offered = Product::findOrFail($request->sendproduct_id);
+
+        if ((int) $offered->user_id !== (int) auth()->id()) {
+            abort(403, 'Možeš da ponudiš samo svoj oglas.');
+        }
+        if ((int) $wanted->user_id === (int) auth()->id()) {
+            toast('Ne možeš da ponudiš razmenu za svoj oglas.', 'error');
+            return back();
+        }
+        if (($wanted->status ?? 'active') !== 'active' || ($offered->status ?? 'active') !== 'active') {
+            toast('Jedan od oglasa više nije dostupan za razmenu.', 'error');
+            return back();
+        }
+
+        // Primalac i njegovi podaci uvek dolaze iz oglasa, ne iz forme
+        $request->merge([
+            'acceptor' => $wanted->user_id,
+            'acceptorName' => optional($wanted->user)->firstName ?? '',
+            'acceptorNumber' => optional($wanted->user)->phone ?? '',
         ]);
 
         // Check if an offer already exists between these users for these specific products
@@ -116,7 +139,7 @@ class OffersController extends Controller
 
         $user = User::find($offer->acceptor);
         if ($user) {
-            $user->notify(new Notifications($offer, auth()->user()));
+            Notify::send($user, new Notifications($offer, auth()->user()));
         }
 
         toast('Vaš zahtev je uspešno poslat!', 'success');
@@ -156,39 +179,49 @@ class OffersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->accepted =  $request->input('accepted');
-        $offers->sendaccepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'acceptor');
+        if ((int) $offers->accepted !== 0) {
+            return redirect('/offers');
+        }
+        $offers->accepted = 1;
+        $offers->sendaccepted = 1;
         $offers->save();
         toast('Uspešno ste prihvatili zahtev. Kontaktirajte korisnika radi uspešne razmene. Srećno!', 'success');
         $user = User::find($offers->user_id);
         if ($user) {
-            $user->notify(new AcceptNotifications($offers, auth()->user()));
+            Notify::send($user, new AcceptNotifications($offers, auth()->user()));
         }
         return redirect('/offers');
     }
 
     public function rejected(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->accepted =  $request->input('accepted');
-        $offers->sendaccepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'acceptor');
+        if ((int) $offers->accepted !== 0) {
+            return redirect('/offers');
+        }
+        $offers->accepted = 2;
+        $offers->sendaccepted = 2;
         $offers->save();
         toast('Zahtev je odbijen!', 'error');
         $user = User::find($offers->user_id);
         if ($user) {
-            $user->notify(new RejectedNotifications($offers, auth()->user()));
+            Notify::send($user, new RejectedNotifications($offers, auth()->user()));
         }
         return redirect('/offers');
     }
 
     public function confirmation(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->accepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'acceptor');
+        if ((int) $offers->accepted !== 1 || !$offers->product) {
+            return redirect('/offers');
+        }
+        $offers->accepted = 3;
         $offers->save();
         toast('Čestitamo! Uspešna zamena! ', 'success');
         $user = User::find($offers->user_id);
+        Notify::send($user, new ExchangeStatusNotification($offers, auth()->user(), true));
 
         // Dodavanje novih vrednosti na postojeće
         $user->struja += $offers->product->struja;
@@ -209,11 +242,15 @@ class OffersController extends Controller
     }
     public function confirmation_sendoffer(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->sendaccepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'offerer');
+        if ((int) $offers->sendaccepted !== 1 || !$offers->sendproduct) {
+            return redirect('/sendOffers');
+        }
+        $offers->sendaccepted = 3;
         $offers->save();
         toast('Čestitamo! Uspešna zamena! ', 'success');
         $user = User::find($offers->acceptor);
+        Notify::send($user, new ExchangeStatusNotification($offers, auth()->user(), true));
         $user->struja += $offers->sendproduct->struja;
         $user->voda += $offers->sendproduct->voda;
         $user->co2 += $offers->sendproduct->co2;
@@ -233,18 +270,26 @@ class OffersController extends Controller
 
     public function canceled(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->accepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'acceptor');
+        if ((int) $offers->accepted !== 1) {
+            return redirect('/offers');
+        }
+        $offers->accepted = 4;
         $offers->save();
+        Notify::send(User::find($offers->user_id), new ExchangeStatusNotification($offers, auth()->user(), false));
         toast('Zamena neuspešna!', 'error');
         return redirect('/offers');
     }
 
     public function canceled_sendoffer(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->sendaccepted =  $request->input('accepted');
+        $offers = $this->offerFor($id, 'offerer');
+        if ((int) $offers->sendaccepted !== 1) {
+            return redirect('/sendOffers');
+        }
+        $offers->sendaccepted = 4;
         $offers->save();
+        Notify::send(User::find($offers->acceptor), new ExchangeStatusNotification($offers, auth()->user(), false));
         toast('Zamena neuspešna!', 'error');
         return redirect('/sendOffers');
     }
@@ -264,20 +309,20 @@ class OffersController extends Controller
 
     public function offer_archived(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->offer_archived =  $request->input('offer_archived');
+        $offers = $this->offerFor($id, 'acceptor');
+        $offers->offer_archived = 1;
         $offers->save();
-        toast('Zahtev je obrisan!', 'danger');
+        toast('Uklonjeno sa liste.', 'success');
         return redirect('/offers');
     }
 
 
     public function sendoffer_archived(Request $request, $id)
     {
-        $offers = Offer::find($id);
-        $offers->sendoffer_archived =  $request->input('sendoffer_archived');
+        $offers = $this->offerFor($id, 'offerer');
+        $offers->sendoffer_archived = 1;
         $offers->save();
-        toast('Zahtev je obrisan!', 'danger');
+        toast('Uklonjeno sa liste.', 'success');
         return redirect('/sendOffers');
     }
 
@@ -289,7 +334,7 @@ class OffersController extends Controller
      */
     public function destroy($id)
     {
-        $offer = Offer::findOrFail($id);
+        $offer = $this->offerFor($id, 'any');
 
         if ($offer->offer_archived == 1 && $offer->sendoffer_archived == 1) {
             // Brisanje proizvoda
@@ -318,5 +363,26 @@ class OffersController extends Controller
             // Brisanje samog proizvoda
             $product->delete();
         }
+    }
+
+    /**
+     * Ponuda u kojoj trenutni korisnik ima traženu ulogu, inače 403.
+     * acceptor = primio ponudu, offerer = poslao ponudu, any = bilo koja strana.
+     */
+    private function offerFor($id, string $role): Offer
+    {
+        $offer = Offer::with(['product', 'sendproduct'])->findOrFail($id);
+        $me = (int) auth()->id();
+        $isAcceptor = (int) $offer->acceptor === $me;
+        $isOfferer = (int) $offer->user_id === $me;
+
+        $allowed = $role === 'acceptor' ? $isAcceptor : ($role === 'offerer' ? $isOfferer : ($isAcceptor || $isOfferer));
+        if (!$allowed) {
+            abort(403);
+        }
+
+        Notify::readForOffer(auth()->user(), $offer->id);
+
+        return $offer;
     }
 }

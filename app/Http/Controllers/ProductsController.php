@@ -62,6 +62,17 @@ class ProductsController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
+            'condition' => 'nullable|in:Novo,Polovno',
+            'images' => 'nullable|array|max:12',
+            'images.*' => 'image|max:15360',
+        ], [
+            'name.required' => 'Upiši naziv oglasa.',
+            'description.required' => 'Napiši kratak opis oglasa.',
+            'category_id.required' => 'Izaberi kategoriju.',
+            'images.max' => 'Možeš dodati najviše 12 slika.',
+            'images.*.image' => 'Svaki fajl mora biti slika (JPG, PNG ili WebP).',
+            'images.*.max' => 'Slika može imati najviše 15 MB.',
         ]);
 
         $imagesname = 'noimage.jpg';
@@ -105,8 +116,8 @@ class ProductsController extends Controller
         $product->save();
 
         $product->categories()->attach($request->input('category_id'));
-        toast('Uspešno ste postavili oglas!', 'success');
-        return back();
+        toast('Oglas je objavljen!', 'success');
+        return redirect()->route('products.show', $product->id);
     }
 
     /**
@@ -127,7 +138,7 @@ class ProductsController extends Controller
     {
         $wishlists = Wishlist::where('user_id', auth()->user()->id)->withCount('products')->get();
         $categories = Category::all();
-        $product = Product::find($id);
+        $product = $this->ownedProduct($id);
         $images = Images::where('product_id', $id)->get();
         return view('/products.edit', compact('categories', 'product', 'images', 'wishlists'));
     }
@@ -190,9 +201,20 @@ class ProductsController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
+            'category_id' => 'required|exists:categories,id',
+            'condition' => 'nullable|in:Novo,Polovno',
+            'images' => 'nullable|array|max:12',
+            'images.*' => 'image|max:15360',
+        ], [
+            'name.required' => 'Upiši naziv oglasa.',
+            'description.required' => 'Napiši kratak opis oglasa.',
+            'category_id.required' => 'Izaberi kategoriju.',
+            'images.max' => 'Možeš dodati najviše 12 slika.',
+            'images.*.image' => 'Svaki fajl mora biti slika (JPG, PNG ili WebP).',
+            'images.*.max' => 'Slika može imati najviše 15 MB.',
         ]);
 
-        $product = Product::findOrFail($id);
+        $product = $this->ownedProduct($id);
 
         // Rukovanje uploadom slika
        if ($request->has('images')) {
@@ -231,8 +253,7 @@ class ProductsController extends Controller
             $imagesname = $product->images;
         }
 
-        // Ažuriranje podataka o proizvodu
-        $product->user_id = auth()->user()->id;
+        // Ažuriranje podataka o proizvodu (vlasnik se ne menja)
         $product->category_id = $request->input('category_id');
         $product->name = $request->input('name');
         $product->condition = $request->input('condition');
@@ -254,30 +275,18 @@ class ProductsController extends Controller
      */
     public function destroy($id)
     {
+        $product = $this->ownedProduct($id);
 
-
-        $product = Product::find($id);
-
-
-        if ($product) {
-            $productImages = $product->images;
-
-            if ($productImages) {
-                $imagePaths = explode(",", $productImages);
-                foreach ($imagePaths as $image) {
-                    Storage::delete('public/Product_images' . '/' . $image);
-                }
+        foreach (array_filter(array_map('trim', explode(',', (string) $product->images))) as $image) {
+            if ($image !== 'noimage.jpg') {
+                Storage::delete('public/Product_images/' . $image);
             }
-
-            $product->delete(); // Obrišite proizvod
         }
 
+        $product->delete();
 
-
-
-
-        toast('Oglas je obrisan!', 'warning');
-        return back();
+        toast('Oglas je obrisan.', 'success');
+        return redirect('/dashboard');
     }
 
     /**
@@ -367,5 +376,19 @@ Važno:
                 'description' => ''
             ], 500);
         }
+    }
+
+    /**
+     * Oglas trenutnog korisnika ili 403. Administrator može da menja sve oglase.
+     */
+    private function ownedProduct($id)
+    {
+        $product = Product::findOrFail($id);
+        $user = Auth::user();
+        if ((int) $product->user_id !== (int) $user->id && empty($user->is_admin)) {
+            abort(403, 'Ovo nije tvoj oglas.');
+        }
+
+        return $product;
     }
 }

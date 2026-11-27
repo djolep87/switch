@@ -1,376 +1,159 @@
 <!DOCTYPE html>
-
-<!-- =========================================================
-* Sneat - Bootstrap 5 HTML Admin Template - Pro | v1.0.0
-==============================================================
-
-* Product Page: https://themeselection.com/products/sneat-bootstrap-html-admin-template/
-* Created by: ThemeSelection
-* License: You must have a valid license purchased in order to legally use the theme for your project.
-* Copyright ThemeSelection (https://themeselection.com)
-
-=========================================================
- -->
-<!-- beautify ignore:start -->
-<html
-  lang="en"
-  class="light-style layout-menu-fixed"
-  dir="ltr"
-  data-theme="theme-default"
-  data-assets-path="../assets/"
-  data-template="vertical-menu-template-free"
->
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
-    />
-
-    <title>Dashboard - Analytics | Sneat - Bootstrap 5 HTML Admin Template - Pro</title>
-
-    <meta name="description" content="" />
-
-    <!-- Favicon -->
-    {{-- <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" /> --}}
-    <link rel="icon" type="image/x-icon" href="{{asset('/assets/img/favicon/favicon.ico')}}" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Icons. Uncomment required icon fonts -->
-    <link href="{{ asset('/admin/assets/vendor/css/core.css') }}" rel="stylesheet">
-    <link href="{{ asset('/admin/assets/vendor/css/theme-default.css') }}" rel="stylesheet">
-    <link href="{{ asset('/admin/assets/css/demo.css') }}" rel="stylesheet">
-    <link href="{{ asset('/admin/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" rel="stylesheet">
-    <link href="{{ asset('/admin/assets/vendor/libs/apex-charts/apex-charts.css') }}" rel="stylesheet">
-    {{-- <link rel="stylesheet" href="{{ asset('/admin/assets/vendor/fonts/boxicons.css'}}"> --}}
-    <link rel="stylesheet" href="{{ asset('/admin/assets/vendor/fonts/fontawesome.css') }}">
-
-    <!-- Core CSS -->
-    {{-- <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
-    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
-    <link rel="stylesheet" href="../assets/css/demo.css" /> --}}
-
-    <!-- Vendors CSS -->
-    {{-- <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" /> --}}
-
-    {{-- <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" /> --}}
-
-    <!-- Page CSS -->
-
-    <!-- Helpers -->
-    <script src="../assets/vendor/js/helpers.js"></script>
-    <script src="{{asset('/admin/assets/vendor/js/helpers.js')}}"></script>
-
-    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
-    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
-    <script src="../assets/js/config.js"></script>
-    <script src="{{asset('/admin/assets/js/config.js')}}"></script>
-  </head>
-
-  <body>
-    <!-- Layout wrapper -->
-    <div class="layout-wrapper layout-content-navbar">
-      <div class="layout-container">
-        <!-- Menu -->
-
-        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
-          <div class="app-brand demo">
-            <a href="{{ route('admin.dashboard') }}" class="app-brand-link">
-              <span class="app-brand-logo demo">
-                <svg
-                  width="25"
-                  viewBox="0 0 25 42"
-                  version="1.1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                >
-                  <defs>
-                    <path
-                      d="M13.7918663,0.358365126 L3.39788168,7.44174259 C0.566865006,9.69408886 -0.379795268,12.4788597 0.557900856,15.7960551 C0.68998853,16.2305145 1.09562888,17.7872135 3.12357076,19.2293357 C3.8146334,19.7207684 5.32369333,20.3834223 7.65075054,21.2172976 L7.59773219,21.2525164 L2.63468769,24.5493413 C0.445452254,26.3002124 0.0884951797,28.5083815 1.56381646,31.1738486 C2.83770406,32.8170431 5.20850219,33.2640127 7.09180128,32.5391577 C8.347334,32.0559211 11.4559176,30.0011079 16.4175519,26.3747182 C18.0338572,24.4997857 18.6973423,22.4544883 18.4080071,20.2388261 C17.963753,17.5346866 16.1776345,15.5799961 13.0496516,14.3747546 L10.9194936,13.4715819 L18.6192054,7.984237 L13.7918663,0.358365126 Z"
-                      id="path-1"
-                    ></path>
-                    <path
-                      d="M5.47320593,6.00457225 C4.05321814,8.216144 4.36334763,10.0722806 6.40359441,11.5729822 C8.61520715,12.571656 10.0999176,13.2171421 10.8577257,13.5094407 L15.5088241,14.433041 L18.6192054,7.984237 C15.5364148,3.11535317 13.9273018,0.573395879 13.7918663,0.358365126 C13.5790555,0.511491653 10.8061687,2.3935607 5.47320593,6.00457225 Z"
-                      id="path-3"
-                    ></path>
-                    <path
-                      d="M7.50063644,21.2294429 L12.3234468,23.3159332 C14.1688022,24.7579751 14.397098,26.4880487 13.008334,28.506154 C11.6195701,30.5242593 10.3099883,31.790241 9.07958868,32.3040991 C5.78142938,33.4346997 4.13234973,34 4.13234973,34 C4.13234973,34 2.75489982,33.0538207 2.37032616e-14,31.1614621 C-0.55822714,27.8186216 -0.55822714,26.0572515 -4.05231404e-15,25.8773518 C0.83734071,25.6075023 2.77988457,22.8248993 3.3049379,22.52991 C3.65497346,22.3332504 5.05353963,21.8997614 7.50063644,21.2294429 Z"
-                      id="path-4"
-                    ></path>
-                    <path
-                      d="M20.6,7.13333333 L25.6,13.8 C26.2627417,14.6836556 26.0836556,15.9372583 25.2,16.6 C24.8538077,16.8596443 24.4327404,17 24,17 L14,17 C12.8954305,17 12,16.1045695 12,15 C12,14.5672596 12.1403557,14.1461923 12.4,13.8 L17.4,7.13333333 C18.0627417,6.24967773 19.3163444,6.07059163 20.2,6.73333333 C20.3516113,6.84704183 20.4862915,6.981722 20.6,7.13333333 Z"
-                      id="path-5"
-                    ></path>
-                  </defs>
-                  <g id="g-app-brand" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                    <g id="Brand-Logo" transform="translate(-27.000000, -15.000000)">
-                      <g id="Icon" transform="translate(27.000000, 15.000000)">
-                        <g id="Mask" transform="translate(0.000000, 8.000000)">
-                          <mask id="mask-2" fill="white">
-                            <use xlink:href="#path-1"></use>
-                          </mask>
-                          <use fill="#696cff" xlink:href="#path-1"></use>
-                          <g id="Path-3" mask="url(#mask-2)">
-                            <use fill="#696cff" xlink:href="#path-3"></use>
-                            <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-3"></use>
-                          </g>
-                          <g id="Path-4" mask="url(#mask-2)">
-                            <use fill="#696cff" xlink:href="#path-4"></use>
-                            <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-4"></use>
-                          </g>
-                        </g>
-                        <g
-                          id="Triangle"
-                          transform="translate(19.000000, 11.000000) rotate(-300.000000) translate(-19.000000, -11.000000) "
-                        >
-                          <use fill="#696cff" xlink:href="#path-5"></use>
-                          <use fill-opacity="0.2" fill="#FFFFFF" xlink:href="#path-5"></use>
-                        </g>
-                      </g>
-                    </g>
-                  </g>
-                </svg>
-              </span>
-              <span class="app-brand-text demo menu-text fw-bolder ms-2">Admin Panel</span>
-            </a>
-
-            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
-              <i class="bx bx-chevron-left bx-sm align-middle"></i>
-            </a>
-          </div>
-
-          <div class="menu-inner-shadow"></div>
-
-          <ul class="menu-inner py-1">
-            <!-- Dashboard -->
-            <li class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-              <a href="{{ route('admin.dashboard') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div data-i18n="Analytics">Dashboard</div>
-              </a>
-            </li>
-
-            <!-- Main Menu Header -->
-            <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">Upravljanje</span>
-            </li>
-
-            <!-- Users -->
-            <li class="menu-item {{ request()->routeIs('admin.users') ? 'active' : '' }}">
-              <a href="{{ route('admin.users') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-user"></i>
-                <div data-i18n="Users">Korisnici</div>
-              </a>
-            </li>
-
-            <!-- Products -->
-            <li class="menu-item {{ request()->routeIs('admin.products') ? 'active' : '' }}">
-              <a href="{{ route('admin.products') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-package"></i>
-                <div data-i18n="Products">Oglasi</div>
-              </a>
-            </li>
-
-            <!-- Blog/Posts -->
-            <li class="menu-item {{ request()->routeIs('admin.posts.*') ? 'active open' : '' }}">
-              <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-news"></i>
-                <div data-i18n="Blog">Blog</div>
-              </a>
-              <ul class="menu-sub">
-                <li class="menu-item {{ request()->routeIs('admin.posts.index') ? 'active' : '' }}">
-                  <a href="{{ route('admin.posts.index') }}" class="menu-link">
-                    <div data-i18n="Posts List">Lista Postova</div>
-                  </a>
-                </li>
-                <li class="menu-item {{ request()->routeIs('admin.posts.create') ? 'active' : '' }}">
-                  <a href="{{ route('admin.posts.create') }}" class="menu-link">
-                    <div data-i18n="Create Post">Kreiraj Post</div>
-                  </a>
-                </li>
-              </ul>
-            </li>
-
-            <!-- Offers -->
-            <li class="menu-item {{ request()->routeIs('admin.offers') ? 'active' : '' }}">
-              <a href="{{ route('admin.offers') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-gift"></i>
-                <div data-i18n="Offers">Ponude</div>
-              </a>
-            </li>
-
-            <!-- Divider -->
-            <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">Navigacija</span>
-            </li>
-
-            <!-- Back to Site -->
-            <li class="menu-item">
-              <a href="/" class="menu-link" target="_blank">
-                <i class="menu-icon tf-icons bx bx-globe"></i>
-                <div data-i18n="Back to Site">Vrati se na sajt</div>
-              </a>
-            </li>
-          </ul>
-        </aside>
-        <!-- / Menu -->
-
-        <!-- Layout container -->
-        <div class="layout-page">
-          <!-- Navbar -->
-
-          <nav
-            class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
-            id="layout-navbar"
-          >
-            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
-              <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
-                <i class="bx bx-menu bx-sm"></i>
-              </a>
-            </div>
-
-            <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-              <ul class="navbar-nav flex-row align-items-center ms-auto">
-                <!-- User -->
-                <li class="nav-item navbar-dropdown dropdown-user dropdown">
-                  <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
-                    <div class="avatar avatar-online">
-                      <span class="avatar-initial rounded-circle bg-label-primary">
-                        <i class="bx bx-user fs-4"></i>
-                      </span>
-                    </div>
-                  </a>
-                  <ul class="dropdown-menu dropdown-menu-end">
-                    <li>
-                      <a class="dropdown-item" href="#">
-                        <div class="d-flex">
-                          <div class="flex-shrink-0 me-3">
-                            <div class="avatar avatar-online">
-                              <span class="avatar-initial rounded-circle bg-label-primary">
-                                <i class="bx bx-user fs-4"></i>
-                              </span>
-                            </div>
-                          </div>
-                          <div class="flex-grow-1">
-                            <span class="fw-semibold d-block">{{ Auth::user()->firstName }} {{ Auth::user()->lastName }}</span>
-                            <small class="text-muted">{{ Auth::user()->email }}</small>
-                          </div>
-                        </div>
-                      </a>
-                    </li>
-                    <li>
-                      <div class="dropdown-divider"></div>
-                    </li>
-                    <li>
-                      <a class="dropdown-item" href="/">
-                        <i class="bx bx-home me-2"></i>
-                        <span class="align-middle">Vrati se na sajt</span>
-                      </a>
-                    </li>
-                    <li>
-                      <div class="dropdown-divider"></div>
-                    </li>
-                    <li>
-                      <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        <i class="bx bx-power-off me-2"></i>
-                        <span class="align-middle">Odjavi se</span>
-                      </a>
-                      <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                        @csrf
-                      </form>
-                    </li>
-                  </ul>
-                </li>
-                <!--/ User -->
-              </ul>
-            </div>
-          </nav>
-
-          <!-- / Navbar -->
-
-          <!-- Content wrapper -->
-          <div class="content-wrapper">
-            @yield('content')
-
-            <!-- Footer -->
-            <footer class="content-footer footer bg-footer-theme">
-              <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
-                <div class="mb-2 mb-md-0">
-                  ©
-                  <script>
-                    document.write(new Date().getFullYear());
-                  </script>
-                  , Admin Panel - Switch
-                </div>
-                <div>
-                  <a href="/" class="footer-link me-4" target="_blank">Vrati se na sajt</a>
-                </div>
-              </div>
-            </footer>
-            <!-- / Footer -->
-
-            <div class="content-backdrop fade"></div>
-          </div>
-          <!-- Content wrapper -->
+<html lang="sr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex">
+    <title>@yield('title', 'Admin') — Trange Frange</title>
+    <link rel="icon" href="/assets/images/logo.svg">
+    <link href="{{ asset('/assets/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/css/icons.css') }}" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+    <link href="{{ asset('/assets/css/tf.css') }}?v=1" rel="stylesheet">
+    <style>
+        :root {
+            --tf-forest: #1E4A2C; --tf-forest-deep: #153821; --tf-sun: #FFD333; --tf-sun-deep: #F2C200;
+            --tf-ground: #F4F6F0; --tf-sage: #DCE7D3; --tf-ink: #17261B; --tf-muted: #5B6A5F; --tf-line: #E1E7DB;
+            --tf-display: 'Bricolage Grotesque', 'Rubik', system-ui, sans-serif;
+            --tf-body: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        body { margin: 0; background: var(--tf-ground); font-family: var(--tf-body); color: var(--tf-ink); }
+        .tfa { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+        .tfa-side {
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+            background: var(--tf-forest-deep); color: #fff; display: flex; flex-direction: column; padding: 20px 14px;
+        }
+        .tfa-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 4px 8px 20px; }
+        .tfa-brand img { width: 40px; height: 40px; border-radius: 10px; }
+        .tfa-brand span { font-family: var(--tf-display); font-weight: 800; font-size: 1.15rem; line-height: 1.05; }
+        .tfa-brand small { display: block; font-family: var(--tf-body); font-weight: 500; font-size: .75rem; color: var(--tf-sun); }
+        .tfa-nav { display: flex; flex-direction: column; gap: 2px; }
+        .tfa-nav a {
+            display: flex; align-items: center; gap: 12px; padding: .65rem .8rem; border-radius: 12px;
+            color: rgba(255,255,255,.78); text-decoration: none; font-weight: 500;
+        }
+        .tfa-nav a i { font-size: 1.3rem; }
+        .tfa-nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+        .tfa-nav a.is-active { background: var(--tf-sun); color: var(--tf-ink); }
+        .tfa-nav__label { margin: 18px 10px 6px; font-size: .75rem; color: rgba(255,255,255,.5); }
+        .tfa-side__foot { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 10px; padding-left: 8px; }
+        .tfa-side__foot .tf-account-nav__avatar { width: 36px; height: 36px; font-size: .95rem; background: var(--tf-sun); color: var(--tf-ink); }
+        .tfa-side__foot strong { display: block; font-size: .92rem; }
+        .tfa-side__foot span { font-size: .78rem; color: rgba(255,255,255,.6); word-break: break-all; }
+        .tfa-main { min-width: 0; }
+        .tfa-top { display: none; }
+        .tfa-content { padding: 32px; max-width: 1280px; }
+        .tf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .tf-stat { padding: 18px 20px; }
+        .tf-stat span { color: var(--tf-muted); font-size: .88rem; display: flex; align-items: center; gap: 6px; }
+        .tf-stat span i { font-size: 1.15rem; color: var(--tf-forest); }
+        .tf-stat b { display: block; font-family: var(--tf-display); font-weight: 800; font-size: 2rem; margin-top: 6px; letter-spacing: -.02em; }
+        .tf-stat small { color: var(--tf-muted); }
+        .tf-table-wrap { overflow-x: auto; }
+        .tf-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+        .tf-table th { text-align: left; font-weight: 600; color: var(--tf-muted); font-size: .82rem; padding: 12px 16px; border-bottom: 1px solid var(--tf-line); background: #FBFCF9; white-space: nowrap; }
+        .tf-table td { padding: 12px 16px; border-bottom: 1px solid var(--tf-line); vertical-align: middle; }
+        .tf-table tr:last-child td { border-bottom: 0; }
+        .tf-table tbody tr:hover { background: #FBFCF9; }
+        .tf-table img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: var(--tf-sage); }
+        .tf-table .tf-num { text-align: right; font-variant-numeric: tabular-nums; }
+        .tf-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; padding: 16px 20px; border-bottom: 1px solid var(--tf-line); }
+        .tf-filters .tf-field { min-width: 160px; }
+        .tf-filters .tf-field--grow { flex: 1; min-width: 220px; }
+        .tf-filters .tf-input, .tf-filters .tf-select { min-height: 42px; padding-top: .5rem; padding-bottom: .5rem; }
+        .tf-table-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-top: 1px solid var(--tf-line); color: var(--tf-muted); font-size: .88rem; }
+        .tf-table-foot .tf-pagination { margin: 0; }
+        @media (max-width: 991.98px) {
+            .tfa { grid-template-columns: 1fr; }
+            .tfa-side { position: fixed; z-index: 1050; left: 0; top: 0; width: 260px; transform: translateX(-100%); transition: transform .25s; }
+            .tfa.is-open .tfa-side { transform: none; }
+            .tfa-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--tf-line); position: sticky; top: 0; z-index: 1000; }
+            .tfa-top strong { font-family: var(--tf-display); }
+            .tfa-content { padding: 20px 16px 40px; }
+        }
+    </style>
+</head>
+<body>
+@php
+    $tfaName = Auth::user()->firstName ?? 'Admin';
+    $tfaNav = [
+        ['admin.dashboard', 'bx-grid-alt', 'Pregled'],
+        ['admin.users', 'bx-group', 'Korisnici'],
+        ['admin.products', 'bx-package', 'Oglasi'],
+        ['admin.offers', 'bx-transfer-alt', 'Ponude'],
+        ['admin.posts.index', 'bx-news', 'Blog'],
+    ];
+@endphp
+<div class="tfa" id="tfa">
+    <aside class="tfa-side" aria-label="Admin meni">
+        <a href="{{ route('admin.dashboard') }}" class="tfa-brand">
+            <img src="/assets/images/logo.svg" alt="">
+            <span>Trange Frange<small>Administracija</small></span>
+        </a>
+        <nav class="tfa-nav">
+            @foreach ($tfaNav as [$route, $icon, $label])
+                @php $isActive = request()->routeIs($route) || ($route === 'admin.posts.index' && request()->routeIs('admin.posts.*')); @endphp
+                <a href="{{ route($route) }}" class="{{ $isActive ? 'is-active' : '' }}" @if($isActive) aria-current="page" @endif><i class='bx {{ $icon }}'></i> {{ $label }}</a>
+            @endforeach
+            <p class="tfa-nav__label">Sajt</p>
+            <a href="/"><i class='bx bx-home-alt'></i> Nazad na sajt</a>
+            <a href="#" onclick="event.preventDefault(); document.getElementById('admin-logout').submit();"><i class='bx bx-log-out'></i> Odjavi se</a>
+        </nav>
+        <div class="tfa-side__foot">
+            <span class="tf-account-nav__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($tfaName, 0, 1)) }}</span>
+            <div><strong>{{ $tfaName }} {{ Auth::user()->lastName }}</strong><span>{{ Auth::user()->email }}</span></div>
         </div>
-        <!-- / Layout page -->
-      </div>
+        <form id="admin-logout" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+    </aside>
 
-      <!-- Overlay -->
-      <div class="layout-overlay layout-menu-toggle"></div>
+    <div class="tfa-main">
+        <div class="tfa-top">
+            <button type="button" class="tf-icon-btn" onclick="document.getElementById('tfa').classList.toggle('is-open')" aria-label="Meni"><i class='bx bx-menu'></i></button>
+            <strong>Administracija</strong>
+        </div>
+        <main class="tfa-content tf-page" style="padding-top:32px; background:transparent; min-height:0">
+            @if (session('success'))
+                <div class="tf-alert tf-alert--success" role="status" style="margin-bottom:20px"><i class='bx bx-check-circle'></i><span>{{ session('success') }}</span></div>
+            @endif
+            @yield('content')
+        </main>
     </div>
-    <!-- / Layout wrapper -->
+</div>
 
+<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.matches('form[data-tf-confirm]') || form.dataset.tfConfirmed) return;
+    e.preventDefault();
+    var go = function () { form.dataset.tfConfirmed = '1'; form.submit(); };
+    var title = form.getAttribute('data-tf-confirm-title') || 'Da li si siguran?';
+    if (window.Swal) {
+        Swal.fire({ title: title, text: form.getAttribute('data-tf-confirm'), icon: 'warning', showCancelButton: true, reverseButtons: true,
+            confirmButtonText: 'Obriši', cancelButtonText: 'Otkaži', confirmButtonColor: '#B3261E' })
+            .then(function (r) { if (r.isConfirmed) go(); });
+    } else if (confirm(title)) { go(); }
+}, true);
 
-    <!-- Core JS -->
-    <!-- build:js assets/vendor/js/core.js -->
-    <script src="{{asset('/admin/assets/vendor/libs/jquery/jquery.js')}}"></script>
-    <script src="{{asset('/admin/assets/vendor/libs/popper/popper.js')}}"></script>
-    <script src="{{asset('/admin/assets/vendor/js/bootstrap.js')}}"></script>
-    <script src="{{asset('adminassets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js')}}"></script>
-
-    <script src="{{asset('/admin/assets/vendor/js/menu.js')}}"></script>
-    <!-- endbuild -->
-
-    <!-- Vendors JS -->
-    <script src="{{asset('admin/assets/vendor/libs/apex-charts/apexcharts.js')}}"></script>
-
-    <!-- Main JS -->
-    <script src="{{asset('admin/assets/js/main.js')}}"></script>
-
-    <!-- Page JS -->
-    <script src="{{asset('admin/assets/js/dashboards-analytics.js')}}"></script>
-
-    <!-- Place this tag in your head or just before your close body tag. -->
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-     <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
-    <script>
-    ClassicEditor
-        .create(document.querySelector('#description'), {
-            simpleUpload: {
-                uploadUrl: '/upload-image',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            }
-        })
-        .then(editor => {
-            editorInstance = editor;
-            editor.ui.view.editable.element.style.height = '250px';
-            editor.editing.view.change(writer => {
-                writer.setStyle('min-height', '250px', editor.editing.view.document.getRoot());
-            });
-        })
-        .catch(error => {
-            console.error(error);
+// CKEditor za tekst bloga
+var content = document.getElementById('content');
+if (content && content.tagName === 'TEXTAREA') {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js';
+    s.onload = function () {
+        ClassicEditor.create(content).then(function (editor) {
+            var form = content.closest('form');
+            if (form) form.addEventListener('submit', function () { content.value = editor.getData(); }, true);
         });
+    };
+    document.head.appendChild(s);
+}
 </script>
-  </body>
+@include('sweetalert::alert')
+</body>
 </html>

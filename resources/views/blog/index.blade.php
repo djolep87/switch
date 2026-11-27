@@ -1,36 +1,48 @@
 @extends('layouts.master')
 
-@section('title', 'Blog')
+@section('title', 'Blog — Trange Frange')
 
 @section('content')
-<section class="py-4">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="blog-right-sidebar p-3">
-                    @foreach($posts as $post)
-                        <div class="card mb-4">
-                            <img src="{{ asset('storage/Posts_images/' . $post->image) }}" alt="{{ $post->title }}" style="width: 100%; " class="card-img-top mx-auto d-block">
-                            <div class="card-body">
-                                <div class="list-inline">	<a href="javascript:;" class="list-inline-item"><i class='bx bx-user me-1'></i>By Admin</a>
-                                    {{-- <a href="javascript:;" class="list-inline-item"><i class='bx bx-comment-detail me-1'></i>16 Comments</a> --}}
-                                    <a href="javascript:;" class="list-inline-item">
-                                        <i class='bx bx-calendar me-1'></i>{{ $post->created_at->format('d.m.Y.') }}
-                                    </a>
-                                </div>
-                                <h4 class="mt-4">{{$post->title}}</h4>
-                               <p>{{ Str::limit(strip_tags($post->content), 150) }}</p>
-                                <a href="{{ route('blog.show', $post->id) }}" class="btn btn-dark btn-ecomm">Pročitaj više <i class='bx bx-chevrons-right'></i></a> 
-                             
-                            </div>
-                        </div>
-                    @endforeach
-                    <hr>
-                     {{ $posts->links() }}
-                </div>
-            </div>
-        </div>
-        <!--end row-->
+<section class="tf-band">
+    <div class="tf-wrap">
+        <h1>Blog</h1>
+        <p>Saveti za razmenu, priče iz zajednice i ideje za život sa manje otpada.</p>
     </div>
 </section>
+
+<div class="tf-page">
+    <div class="tf-wrap">
+        @if ($posts->count())
+            <div class="tf-posts">
+                @foreach ($posts as $post)
+                    <a class="tf-post" href="{{ route('blog.show', $post->id) }}">
+                        <div class="tf-post__img">
+                            @if ($post->image && $post->image !== 'noimage.jpg')
+                                <img src="{{ asset('storage/Posts_images/' . $post->image) }}" alt="" loading="lazy">
+                            @else
+                                <span class="tf-post__noimg"><i class='bx bx-news'></i></span>
+                            @endif
+                        </div>
+                        <div class="tf-post__body">
+                            <time datetime="{{ $post->created_at->toDateString() }}">{{ $post->created_at->format('d.m.Y.') }}</time>
+                            <h2>{{ $post->title }}</h2>
+                            <p>{{ \App\Support\Html::excerpt($post->content, 140) }}</p>
+                            <span class="tf-post__more">Pročitaj <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+
+            @if ($posts->hasPages())
+                <div class="tf-pagination">{{ $posts->onEachSide(1)->links('pagination::bootstrap-4') }}</div>
+            @endif
+        @else
+            <div class="tf-empty">
+                <i class='bx bx-news'></i>
+                <h3>Još nema objava</h3>
+                <p>Uskoro ovde stižu saveti i priče iz zajednice.</p>
+            </div>
+        @endif
+    </div>
+</div>
 @endsection

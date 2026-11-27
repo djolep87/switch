@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -20,6 +20,7 @@
     <link href="{{ asset('/assets/css/bootstrap.min.css') }}" rel="stylesheet">
     {{-- <link href="{{asset('/assets/css/bootstrap.min')}}" rel="stylesheet"> --}}
     <link href="{{ asset('/assets/css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('/assets/css/tf.css') }}?v=1" rel="stylesheet">
     <link href="{{ asset('/assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('/assets/plugins/OwlCarousel/css/owl.carousel.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('/assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
@@ -107,256 +108,6 @@
 			display: block !important;
 		}
 		
-		/* ===== MODERN NOTIFICATION SYSTEM ===== */
-		
-		/* Notification Bell Icon - inherits .cart-link styling to match other header icons */
-		
-		/* Notification badge uses standard .alert-count styling to match other badges */
-		
-		/* Notification Dropdown */
-		.notification-dropdown {
-			width: 380px !important;
-			max-width: 90vw;
-			border: none;
-			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-			border-radius: 12px;
-			padding: 0;
-			overflow: hidden;
-			background: white;
-			animation: slideInDown 0.3s ease;
-		}
-		
-		@keyframes slideInDown {
-			from {
-				opacity: 0;
-				transform: translateY(-10px);
-			}
-			to {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		}
-		
-		/* Notification Header */
-		.notification-header {
-			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-			color: white;
-			padding: 16px 20px;
-			border-bottom: 1px solid #e9ecef;
-		}
-		
-		.notification-header-icon {
-			font-size: 1.2rem;
-			margin-right: 8px;
-			opacity: 0.9;
-		}
-		
-		.notification-title {
-			font-weight: 600;
-			font-size: 1.1rem;
-		}
-		
-		.notification-actions .btn {
-			border-color: rgba(255, 255, 255, 0.3);
-			color: white;
-			font-size: 0.8rem;
-			padding: 4px 8px;
-		}
-		
-		.notification-actions .btn:hover {
-			background-color: rgba(255, 255, 255, 0.2);
-			border-color: rgba(255, 255, 255, 0.5);
-		}
-		
-		/* Notification List */
-		.notification-list {
-			max-height: 400px;
-			overflow-y: auto;
-			scrollbar-width: thin;
-			scrollbar-color: #ddd transparent;
-		}
-		
-		.notification-list::-webkit-scrollbar {
-			width: 4px;
-		}
-		
-		.notification-list::-webkit-scrollbar-track {
-			background: transparent;
-		}
-		
-		.notification-list::-webkit-scrollbar-thumb {
-			background: #ddd;
-			border-radius: 2px;
-		}
-		
-		/* Notification Items */
-		.notification-item {
-			display: block;
-			padding: 16px 20px;
-			border-bottom: 1px solid #f8f9fa;
-			text-decoration: none;
-			color: inherit;
-			transition: all 0.2s ease;
-			position: relative;
-			background: white;
-		}
-		
-		.notification-item:hover {
-			background: #f8f9fa;
-			text-decoration: none;
-			color: inherit;
-		}
-		
-		.notification-item.unread {
-			background: linear-gradient(90deg, rgba(0, 123, 255, 0.05) 0%, white 100%);
-		}
-		
-		.notification-item-content {
-			display: flex;
-			align-items: flex-start;
-			gap: 12px;
-		}
-		
-		.notification-icon-wrapper {
-			flex-shrink: 0;
-			width: 40px;
-			height: 40px;
-			border-radius: 8px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			font-size: 1.2rem;
-			transition: all 0.2s ease;
-		}
-		
-		.notification-item:hover .notification-icon-wrapper {
-			transform: scale(1.1);
-		}
-		
-		.notification-text {
-			flex: 1;
-			min-width: 0;
-		}
-		
-		.notification-item-title {
-			font-weight: 600;
-			font-size: 0.95rem;
-			color: #2c3e50;
-			margin-bottom: 4px;
-			line-height: 1.3;
-		}
-		
-		.notification-item-message {
-			font-size: 0.85rem;
-			color: #6c757d;
-			line-height: 1.4;
-			margin-bottom: 6px;
-			display: -webkit-box;
-			-webkit-line-clamp: 2;
-			-webkit-box-orient: vertical;
-			overflow: hidden;
-		}
-		
-		.notification-item-time {
-			font-size: 0.75rem;
-			color: #adb5bd;
-			display: flex;
-			align-items: center;
-			gap: 4px;
-		}
-		
-		.notification-item-time i {
-			font-size: 0.7rem;
-		}
-		
-		.notification-unread-indicator {
-			position: absolute;
-			right: 12px;
-			top: 50%;
-			transform: translateY(-50%);
-			width: 8px;
-			height: 8px;
-			background: #007bff;
-			border-radius: 50%;
-			box-shadow: 0 0 0 2px white;
-		}
-		
-		/* Empty State */
-		.notification-empty {
-			padding: 40px 20px;
-		}
-		
-		.notification-empty-icon {
-			font-size: 3rem;
-			color: #dee2e6;
-			margin-bottom: 16px;
-		}
-		
-		.notification-empty-text {
-			color: #6c757d;
-			font-size: 0.9rem;
-			margin: 0;
-		}
-		
-		/* Notification Footer */
-		.notification-footer {
-			padding: 16px 20px;
-			background: #f8f9fa;
-			border-top: 1px solid #e9ecef;
-		}
-		
-		.notification-footer .btn {
-			border-radius: 8px;
-			font-weight: 500;
-			font-size: 0.9rem;
-			padding: 10px;
-		}
-		
-		/* Mobile Responsiveness */
-		@media (max-width: 768px) {
-			.notification-dropdown {
-				width: 320px !important;
-				left: auto !important;
-				right: 0 !important;
-			}
-			
-			.notification-item {
-				padding: 12px 16px;
-			}
-			
-			.notification-icon-wrapper {
-				width: 36px;
-				height: 36px;
-				font-size: 1.1rem;
-			}
-			
-			.notification-item-title {
-				font-size: 0.9rem;
-			}
-			
-			.notification-item-message {
-				font-size: 0.8rem;
-			}
-		}
-		
-		@media (max-width: 480px) {
-			.notification-dropdown {
-				width: 280px !important;
-			}
-			
-			.notification-header {
-				padding: 12px 16px;
-			}
-			
-			.notification-title {
-				font-size: 1rem;
-			}
-			
-			.notification-actions .btn {
-				font-size: 0.75rem;
-				padding: 3px 6px;
-			}
-		}
 	</style>
 	
 	<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -368,238 +119,438 @@
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     {{-- @laravelPWA --}}
 
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+	<style>
+		/* ===== Trange Frange — header i footer ===== */
+		:root {
+			--tf-forest: #1E4A2C;
+			--tf-forest-deep: #153821;
+			--tf-sun: #FFD333;
+			--tf-sun-deep: #F2C200;
+			--tf-ground: #F4F6F0;
+			--tf-sage: #DCE7D3;
+			--tf-ink: #17261B;
+			--tf-muted: #5B6A5F;
+			--tf-line: #E1E7DB;
+			--tf-display: 'Bricolage Grotesque', 'Rubik', system-ui, sans-serif;
+			--tf-body: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		}
+
+		.tfh {
+			background: #fff;
+			border-bottom: 1px solid var(--tf-line);
+			font-family: var(--tf-body);
+			position: relative;
+			z-index: 1030;
+		}
+		.tfh a { text-decoration: none; }
+		.tfh__bar {
+			max-width: 1240px; margin: 0 auto; padding: 0 24px;
+			height: 76px;
+			display: flex; align-items: center; gap: 20px;
+		}
+		.tfh__brand {
+			display: inline-flex; align-items: center; gap: 10px;
+			color: var(--tf-forest); flex: none;
+		}
+		.tfh__brand img { width: 44px; height: 44px; border-radius: 12px; }
+		.tfh__brand span {
+			font-family: var(--tf-display); font-weight: 800; font-size: 1.3rem;
+			letter-spacing: -.02em; line-height: 1;
+		}
+		.tfh__brand:hover { color: var(--tf-forest-deep); }
+
+		.tfh__nav { display: flex; gap: 2px; flex: none; }
+		.tfh__nav a {
+			padding: .5rem .8rem; border-radius: 999px;
+			color: var(--tf-ink); font-weight: 500; font-size: .95rem;
+		}
+		.tfh__nav a:hover { background: var(--tf-ground); color: var(--tf-forest); }
+		.tfh__nav a.is-active { color: var(--tf-forest); background: var(--tf-sage); }
+
+		.tfh__search {
+			position: relative; display: flex; align-items: center;
+		}
+		.tfh__search--bar { flex: 1; min-width: 160px; max-width: 420px; margin-left: auto; }
+		.tfh__search i {
+			position: absolute; left: 16px; font-size: 1.2rem; color: var(--tf-muted); pointer-events: none;
+		}
+		.tfh__search input {
+			width: 100%; height: 46px;
+			padding: 0 18px 0 44px;
+			border-radius: 999px; border: 1px solid var(--tf-line);
+			background: var(--tf-ground); color: var(--tf-ink);
+			font-family: var(--tf-body); font-size: .95rem;
+			transition: border-color .15s, background-color .15s;
+		}
+		.tfh__search input::placeholder { color: var(--tf-muted); }
+		.tfh__search input:focus { outline: none; border-color: var(--tf-forest); background: #fff; box-shadow: 0 0 0 3px rgba(30,74,44,.12); }
+		.tfh__search--mobile { display: none; }
+
+		.tfh__actions { display: flex; align-items: center; gap: 4px; flex: none; }
+		.tfh__icon {
+			position: relative;
+			width: 44px; height: 44px; border-radius: 50%;
+			display: inline-grid; place-items: center;
+			background: transparent; border: 0;
+			color: var(--tf-ink); font-size: 1.45rem; cursor: pointer;
+			transition: background-color .15s, color .15s;
+		}
+		.tfh__icon i { display: block; line-height: 1; }
+		.tfh__icon:hover, .tfh__icon[aria-expanded="true"] { background: var(--tf-ground); color: var(--tf-forest); }
+		.tfh__icon .alert-count {
+			position: absolute; top: 3px; right: 1px; left: auto;
+			width: auto; min-width: 12px; height: 16px; padding: 0 4px;
+			display: grid; place-items: center;
+			border-radius: 999px; border: 2px solid #fff;
+			background: #D6336C; color: #fff;
+			font-size: .65rem; font-weight: 700; line-height: 1;
+			box-sizing: content-box;
+		}
+		.tfh__burger { display: none; }
+		.tfh__avatar {
+			width: 40px; height: 40px; margin-left: 4px; border-radius: 50%;
+			display: inline-grid; place-items: center; flex: none;
+			background: var(--tf-forest); color: #fff; border: 0;
+			font-family: var(--tf-display); font-weight: 700; font-size: 1.05rem;
+			cursor: pointer;
+		}
+		.tfh__avatar:hover, .tfh__avatar[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--tf-sage); }
+		.tfh__menu {
+			min-width: 250px; padding: 8px !important;
+			border: 1px solid var(--tf-line) !important; border-radius: 16px !important;
+			box-shadow: 0 20px 50px -12px rgba(23,38,27,.3) !important;
+			margin-top: 10px !important;
+		}
+		.tfh__menu-head { padding: 8px 12px 10px; border-bottom: 1px solid var(--tf-line); margin-bottom: 6px; }
+		.tfh__menu-head strong { display: block; color: var(--tf-ink); }
+		.tfh__menu-head span { font-size: .85rem; color: var(--tf-muted); word-break: break-all; }
+		.tfh__menu .dropdown-item {
+			display: flex; align-items: center; gap: 10px;
+			padding: .55rem .75rem; border-radius: 10px;
+			color: var(--tf-ink); font-size: .95rem;
+		}
+		.tfh__menu .dropdown-item i { font-size: 1.2rem; color: var(--tf-forest); }
+		.tfh__menu .dropdown-item:hover, .tfh__menu .dropdown-item:focus { background: var(--tf-ground); color: var(--tf-forest); }
+
+		.tfh__login {
+			display: inline-flex; align-items: center; height: 44px; padding: 0 1rem;
+			border-radius: 999px; color: var(--tf-forest); font-weight: 600;
+		}
+		.tfh__login:hover { background: var(--tf-ground); color: var(--tf-forest-deep); }
+		.tfh__cta {
+			display: inline-flex; align-items: center; gap: .4rem;
+			height: 46px; padding: 0 1.2rem; margin-left: 8px;
+			border-radius: 999px; background: var(--tf-sun); color: var(--tf-ink);
+			font-weight: 600; white-space: nowrap;
+			transition: background-color .15s;
+		}
+		.tfh__cta i { font-size: 1.3rem; }
+		.tfh__cta:hover { background: var(--tf-sun-deep); color: var(--tf-ink); }
+		.tfh a:focus-visible, .tfh button:focus-visible, .tfh-drawer a:focus-visible, .tfh-drawer button:focus-visible,
+		.tff a:focus-visible {
+			outline: 3px solid var(--tf-sun); outline-offset: 2px;
+		}
+
+		/* Mobilni meni */
+		.tfh-overlay {
+			position: fixed; inset: 0; z-index: 1060;
+			background: rgba(21,56,33,.45);
+		}
+		.tfh-drawer {
+			position: fixed; top: 0; left: 0; bottom: 0; z-index: 1070;
+			width: min(340px, 88vw);
+			display: flex; flex-direction: column; gap: 8px;
+			padding: 16px 20px 24px;
+			background: #fff; overflow-y: auto;
+			font-family: var(--tf-body);
+			transform: translateX(-100%); visibility: hidden;
+			transition: transform .3s cubic-bezier(.4,0,.2,1), visibility 0s .3s;
+		}
+		.tfh-drawer.is-open { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.4,0,.2,1); }
+		.tfh-drawer a { text-decoration: none; }
+		.tfh-drawer__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+		.tfh-drawer__user {
+			display: flex; align-items: center; gap: 12px;
+			padding: 12px; border-radius: 14px; background: var(--tf-ground);
+		}
+		.tfh-drawer__user .tfh__avatar { margin: 0; cursor: default; }
+		.tfh-drawer__user strong { display: block; color: var(--tf-ink); }
+		.tfh-drawer__user div span { font-size: .82rem; color: var(--tf-muted); word-break: break-all; }
+		.tfh-drawer__nav { display: flex; flex-direction: column; }
+		.tfh-drawer__nav a {
+			padding: .7rem .25rem; color: var(--tf-ink);
+			font-family: var(--tf-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em;
+			border-bottom: 1px solid var(--tf-line);
+		}
+		.tfh-drawer__nav a.is-active { color: var(--tf-forest); }
+		.tfh-drawer__nav--small a {
+			display: flex; align-items: center; gap: 12px;
+			font-family: var(--tf-body); font-weight: 500; font-size: 1rem;
+			border-bottom: 0; padding: .6rem .25rem;
+		}
+		.tfh-drawer__nav--small i { font-size: 1.25rem; color: var(--tf-forest); }
+		.tfh-drawer__label { margin: 16px 0 0; color: var(--tf-muted); font-size: .85rem; }
+		.tfh-drawer__guest { display: flex; gap: 8px; margin-top: 16px; }
+		.tfh-drawer__guest .tfh__login { border: 2px solid var(--tf-line); }
+		.tfh-drawer__register {
+			display: inline-flex; align-items: center; height: 44px; padding: 0 1rem;
+			border-radius: 999px; background: var(--tf-forest); color: #fff; font-weight: 600;
+		}
+		.tfh-drawer__register:hover { background: var(--tf-forest-deep); color: #fff; }
+		.tfh-drawer__cta { margin: auto 0 0; justify-content: center; height: 52px; }
+		body.tfh-locked { overflow: hidden; }
+
+		@media (max-width: 1199.98px) {
+			.tfh__nav { display: none; }
+			.tfh__burger { display: inline-grid; margin-left: -10px; }
+			.tfh__bar { gap: 12px; }
+		}
+		@media (max-width: 767.98px) {
+			.tfh__bar { height: 64px; padding: 0 12px 0 16px; gap: 4px; }
+			.tfh__brand img { width: 38px; height: 38px; }
+			.tfh__brand span { font-size: 1.1rem; }
+			.tfh__search--bar { display: none; }
+			.tfh__search--mobile { display: flex; padding: 0 16px 12px; }
+			.tfh__search--mobile i { left: 32px; }
+			.tfh__actions { margin-left: auto; }
+			.tfh__hide-sm { display: none !important; }
+			.tfh__cta { width: 44px; height: 44px; padding: 0; margin-left: 4px; justify-content: center; }
+			.tfh__cta span { display: none; }
+			.tfh-drawer .tfh__cta { width: auto; height: 52px; padding: 0 1.2rem; margin-left: 0; }
+			.tfh-drawer .tfh__cta span { display: inline; }
+			.tfh__login { padding: 0 .75rem; }
+		}
+		@media (max-width: 380px) {
+			.tfh__brand span { display: none; }
+		}
+
+		/* Footer */
+		.tff {
+			background: var(--tf-forest-deep); color: rgba(255,255,255,.78);
+			font-family: var(--tf-body); overflow: hidden;
+		}
+		.tff a { text-decoration: none; }
+		.tff__inner { max-width: 1240px; margin: 0 auto; padding: 72px 24px 28px; }
+		.tff__top {
+			display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px;
+		}
+		.tff__brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; }
+		.tff__brand img { width: 52px; height: 52px; border-radius: 14px; }
+		.tff__brand span { font-family: var(--tf-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; }
+		.tff__about p { margin: 18px 0 20px; max-width: 34ch; line-height: 1.6; }
+		.tff__social { display: flex; gap: 8px; }
+		.tff__social a {
+			width: 44px; height: 44px; border-radius: 50%;
+			display: grid; place-items: center;
+			border: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 1.35rem;
+			transition: background-color .15s, color .15s, border-color .15s;
+		}
+		.tff__social a:hover { background: var(--tf-sun); border-color: var(--tf-sun); color: var(--tf-ink); }
+		.tff__col { display: flex; flex-direction: column; gap: 10px; }
+		.tff__col h2 {
+			margin: 6px 0 6px; color: #fff;
+			font-family: var(--tf-display); font-weight: 700; font-size: 1.05rem;
+		}
+		.tff__col a { color: rgba(255,255,255,.78); width: fit-content; overflow-wrap: anywhere; }
+		.tff__col a:hover { color: var(--tf-sun); }
+		.tff__wordmark {
+			margin: 64px 0 0; color: var(--tf-sun);
+			font-family: var(--tf-display); font-weight: 800;
+			font-size: clamp(3rem, 9vw, 8.6rem); line-height: .9; letter-spacing: -.045em;
+			white-space: nowrap;
+		}
+		.tff__bottom {
+			display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+			margin-top: 28px; padding-top: 20px;
+			border-top: 1px solid rgba(255,255,255,.14);
+			font-size: .9rem; color: rgba(255,255,255,.6);
+		}
+		@media (max-width: 991.98px) {
+			.tff__top { grid-template-columns: 1fr 1fr; }
+			.tff__about { grid-column: 1 / -1; }
+		}
+		@media (max-width: 575.98px) {
+			.tff__inner { padding: 56px 16px 24px; }
+			.tff__top { grid-template-columns: 1fr; gap: 28px; }
+			.tff__wordmark { white-space: normal; font-size: 3.4rem; margin-top: 48px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.tfh-drawer, .tfh-drawer.is-open { transition: none; }
+		}
+	</style>
 </head>
 <body>
-    <div class="wrapper">
-		{{-- <div class="discount-alert d-blok d-lg-none">
-			<div class="alert alert-dismissible fade show shadow-none rounded-0 mb-0 border-bottom">
-				<div class="d-lg-flex align-items-center gap-2 justify-content-center">
-					<a style="width: 32px;" class="text-decoration-none" href="/"><p class="text-center float-center"> <img src="/assets/images/logo2.png"  alt="" /></p></a>
-					
-					
-					<a href="/" class="text-center" ><p>Trange Frange</p></a>
-				  
-				</div>
-				
-			</div>
-		</div> --}}
-        <div class="header-wrapper ">
-			<div class="header-content pb-3 pb-md-0 split-bg-warning">
-				<div class="container ">
-					<div class="row align-items-center">
-						<div class="col-4 col-md-auto">
-							<div class="d-flex align-items-center">
-								<div class="mobile-toggle-menu d-lg-none d-flex px-lg-2" data-trigger="#navbar_main"><i class='bx bx-menu'></i>
-									
-								</div>
-								<div class="logo-icon-mini d-lg-none d-lg-flex m-2">
-									<a href="/">
-										<img src="/assets/images/logo.svg" class="logo-icon-mini" alt="" />
-									</a>
-								</div>	
-								<div class="logo d-none d-lg-flex">
-									<a href="/">
-										<img src="/assets/images/logo.svg" class="logo-icon" alt="" />
-									</a>
-								</div>
-							</div>
-						</div>
-						<div class="col col-md search-max">
-							<div class="input-group flex-nowrap px-xl-4">
-								<form class="input-group w-100 my-2 my-lg-0" type="get" action="{{ url('/search') }}" >
-									<input type="search" name="query" class="form-control inline mt-sm-2" placeholder="Pretrazi proizvode">
-									<button class="btn btn-inline my-2 my-sm-0" type="submit"><i class='bx bx-search'></i></button>
-								</form>
-							</div>
-						</div>
-						<div class="d-flex col-auto ms-auto">
-							@if (Auth::check())
-								<div class="top-cart-icons float-end">
-									<nav class="navbar navbar-expand">
-										<ul class="navbar-nav ms-auto">
-											<li class="nav-item"><a href="/dashboard" class="nav-link cart-link"><i class='bx bx-user'></i></a>
-											</li>
-											<li class="nav-item">
-												<a href="/wishlist" class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative cart-link">
-													<!-- Prikazuje broj samo ako je wishlist != 0 -->
-													<span class="alert-count" id="wishlist-count" style="display: {{ $wishlists->count() > 0 ?: 'none' }};">
-														{{ $wishlists->count() }}
-													</span>
-													<i class="bx bx-heart"></i>
-												</a>				
-											</li>
-											@auth
-											<li class="nav-item">
-												<a href="/messages" class="nav-link position-relative cart-link">
-													@if (auth()->user()->unreadConversationsCount() > 0)
-														<span class="alert-count">{{ auth()->user()->unreadConversationsCount() }}</span>
-													@endif
-													<i class="bx bx-message"></i>
-												</a>
-											</li>
-											@endauth
-											<li class="nav-item dropdown dropdown-large">
-												<a href="#" class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative cart-link notification-toggle" data-bs-toggle="dropdown">	
-													@if (auth()->user()->unreadNotifications->count())
-														<span class="alert-count">{{ auth()->user()->unreadNotifications->count() }}</span>
-													@endif
-													<i class='bx bx-bell'></i>
-												</a>
-												<div class="dropdown-menu dropdown-menu-end notification-dropdown">
-													<!-- Notification Header -->
-													<div class="notification-header">
-														<div class="d-flex align-items-center justify-content-between">
-															<div class="d-flex align-items-center">
-																<i class='bx bx-bell notification-header-icon'></i>
-																<h6 class="notification-title mb-0">Obaveštenja</h6>
-															</div>
-															@if (auth()->user()->unreadNotifications->count() > 0)
-																<div class="notification-actions">
-																	<button class="btn btn-sm btn-outline-primary mark-all-read" onclick="markAllAsRead()">
-																		<i class='bx bx-check'></i> Označi sve
-																	</button>
-																</div>
-															@endif
-														</div>
-													</div>
+    @php
+        $tfWishlistCount = isset($wishlists)
+            ? $wishlists->count()
+            : (Auth::check() ? \App\Models\Wishlist::where('user_id', Auth::id())->count() : 0);
+        $tfPath = request()->path();
+        $tfNav = [
+            ['/', 'Početna', $tfPath === '/'],
+            ['/kakoradi', 'Kako radi', $tfPath === 'kakoradi'],
+            ['/about', 'O nama', $tfPath === 'about'],
+            ['/blog', 'Blog', \Illuminate\Support\Str::startsWith($tfPath, 'blog')],
+        ];
+    @endphp
 
-													<!-- Notification List -->
-													<div class="notification-list">
-														@forelse (auth()->user()->unreadNotifications as $notification)
-															@php
-																$data = $notification->data;
-																$icon = $data['icon'] ?? 'bx bx-bell';
-																$color = $data['color'] ?? '#6c757d';
-																$title = $data['title'] ?? 'Obaveštenje';
-																$message = $data['message'] ?? $data['data'] ?? '';
-																$timestamp = isset($data['timestamp']) ? \Carbon\Carbon::parse($data['timestamp']) : $notification->created_at;
-															@endphp
-															<a href="{{ route('markAsRead', ['notificationId' => $notification->id]) }}" class="notification-item unread">
-																<div class="notification-item-content">
-																	<div class="notification-icon-wrapper" style="background-color: {{ $color }}20; border-left: 3px solid {{ $color }};">
-																		<i class="{{ $icon }}" style="color: {{ $color }};"></i>
-																	</div>
-																	<div class="notification-text">
-																		<div class="notification-item-title">{{ $title }}</div>
-																		<div class="notification-item-message">{{ $message }}</div>
-																		<div class="notification-item-time">
-																			<i class='bx bx-time'></i>
-																			{{ $timestamp->diffForHumans() }}
-																		</div>
-																	</div>
-																</div>
-																<div class="notification-unread-indicator"></div>
-															</a>
-														@empty
-															<div class="notification-empty">
-																<div class="text-center py-4">
-																	<i class='bx bx-bell-off notification-empty-icon'></i>
-																	<p class="notification-empty-text">Nema novih obaveštenja</p>
-																</div>
-															</div>
-														@endforelse
-													</div>
+    <header class="tfh">
+        <div class="tfh__bar">
+            <button type="button" class="tfh__icon tfh__burger" id="tfhOpen" aria-label="Otvori meni" aria-controls="tfhDrawer" aria-expanded="false">
+                <i class='bx bx-menu'></i>
+            </button>
 
-													<!-- Notification Footer -->
-													@if (auth()->user()->unreadNotifications->count() > 0)
-														<div class="notification-footer">
-															<a href="/offers" class="btn btn-primary btn-sm w-100">
-																<i class='bx bx-list-ul'></i> Pogledaj sva obaveštenja
-															</a>
-														</div>
-													@endif
-												</div>
-											</li>
-											
-											
-										</ul>
-									</nav>
-								</div>
-							@else
-							<a class="btn
-									btt-info" href="/login"><img style="width: 32px" src="/assets/images/login.svg" alt=""> Prijavi se</a>
-							@endif
-    					</div>
-    				</div>
-					<div class="search-min col col-md order-4 order-md-2 mb-2">
-						<div class="input-group flex-nowrap px-xl-4">
-							<form class="input-group w-100 my-2 my-lg-0" type="get" action="{{ url('/search') }}">
-								<input type="search" name="query" class="form-control inline mt-sm-2"
-									placeholder="Pretrazi proizvode">
-								<button class="btn btn-inline my-2 my-sm-0" type="submit"><i class='bx bx-search'></i></button>
-							</form>
-						</div>
-					</div>
-					<!--end row-->
-    			</div>
-    		</div>
-			<div class="primary-menu border-top">
-				<div class="d-flex justify-content-center">
-					<nav id="navbar_main" class="mobile-offcanvas navbar navbar-expand-lg">
-						<div class="offcanvas-header">
-							<button class="btn-close float-end"></button>
-							<h5 class="py-2"></h5>
-						</div>
-						<ul class="navbar-nav">
-							<li class="nav-item active"> <a class="nav-link" href="/">Početna</a></li>
-							<li class="nav-item"> <a class="nav-link" href="/about">O nama </a></li>
-							<li class="nav-item"> <a class="nav-link" href="/kakoradi">Vodič</a> </li>
-							<li class="nav-item"> <a class="nav-link" href="/blog">Blog </a> </li>
-							<li class="nav-item dropdown"> <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
-									href="#" data-bs-toggle="dropdown">Moj Nalog <i class='bx bx-chevron-down'></i></a>
-								<ul class="dropdown-menu">
-									@guest
-										@if (Route::has('login'))
-											<li>
-												<a class="dropdown-item" href="{{ route('login') }}">{{ __('Ulogujte se') }}</a>
-											</li>
-										@endif
+            <a href="/" class="tfh__brand" aria-label="Trange Frange, početna">
+                <img src="/assets/images/logo.svg" alt="">
+                <span>Trange Frange</span>
+            </a>
 
-										@if (Route::has('register'))
-											<li>
-												<a class="dropdown-item"
-													href="{{ route('register') }}">{{ __('Registrujte se') }}</a>
-											</li>
-										@endif
-									@else
-										<li>
-											<a class="dropdown-item dropdown-toggle dropdown-toggle-nocaret" href="#"
-												data-bs-toggle="dropdown">
-												{{ Auth::user()->firstName }} <i class='bx bx-chevron-right'></i>
-											</a>
-											<ul class="submenu dropdown-menu">
-                                                @if(Auth::user()->is_admin)
-                                            	    <a class="dropdown-item" href="/admin/dashboard"> Admin Dashboard</a>
-                                                @endif
-												<a class="dropdown-item" href="{{ route('logout') }}"
-													onclick="event.preventDefault();
-																									document.getElementById('logout-form').submit();">
-													{{ __('Izlogujte se') }}
-												</a>
+            <nav class="tfh__nav" aria-label="Glavni meni">
+                @foreach ($tfNav as [$href, $label, $active])
+                    <a href="{{ $href }}" class="{{ $active ? 'is-active' : '' }}" @if($active) aria-current="page" @endif>{{ $label }}</a>
+                @endforeach
+            </nav>
 
-												<form id="logout-form" action="{{ route('logout') }}" method="POST"
-													class="d-none">
-													@csrf
-												</form>
-											</ul>
-										</li>
-										<li><a class="dropdown-item" href="/dashboard">Dashboard</a></li>
-										<li><a class="dropdown-item" href="/messages">Poruke</a></li>
-										<li><a class="dropdown-item" href="/offers">Ponude</a></li>
-										<li><a class="dropdown-item" href="/sendOffers">Moji zahtevi</a></li>
-										<li><a class="dropdown-item" href="/wishlist">Oglasi koje pratim</a></li>
-										{{-- <li><a class="dropdown-item" href="account-orders.html">Orders</a></li> --}}
-										{{-- <li><a class="dropdown-item" href="account-payment-methods.html">Payment Methods</a></li> --}}
-										{{-- <li><a class="dropdown-item" href="account-user-details.html">User Details</a></li> --}}
-									@endguest
-								</ul>
-							</li>
-						</ul>
-					</nav>
-				</div>
-			</div>
-    	</div>
-    </div>
+            <form class="tfh__search tfh__search--bar" action="{{ url('/search') }}" method="get" role="search">
+                <i class='bx bx-search'></i>
+                <input type="search" name="query" value="{{ request('query') }}" placeholder="Šta tražiš?" aria-label="Pretraži oglase">
+            </form>
+
+            <div class="tfh__actions">
+                @auth
+                    @php $tfUnreadMsgs = auth()->user()->unreadConversationsCount(); @endphp
+                    <a href="/messages" class="tfh__icon" aria-label="Poruke">
+                        <i class="bx bx-message-rounded"></i>
+                        <span class="alert-count" id="tfh-msg-count" style="{{ $tfUnreadMsgs > 0 ? '' : 'display: none;' }}">{{ $tfUnreadMsgs }}</span>
+                    </a>
+                    <a href="/wishlist" class="tfh__icon tfh__hide-sm" aria-label="Oglasi koje pratim">
+                        <i class="bx bx-heart"></i>
+                        <span class="alert-count" id="wishlist-count" style="{{ $tfWishlistCount > 0 ? '' : 'display: none;' }}">{{ $tfWishlistCount }}</span>
+                    </a>
+
+                    {{-- Obaveštenja --}}
+                    @php
+                        $tfNotifUnread = auth()->user()->unreadNotifications()->count();
+                        $tfNotifItems = \App\Support\NotificationPresenter::presentMany(auth()->user()->notifications()->take(8)->get());
+                    @endphp
+                    <div class="dropdown tfh__notif" id="tfnDropdown">
+                        <button type="button" class="tfh__icon" id="tfnToggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Obaveštenja">
+                            <i class='bx bx-bell'></i>
+                            <span class="alert-count" id="tfh-notif-count" style="{{ $tfNotifUnread > 0 ? '' : 'display: none;' }}">{{ $tfNotifUnread > 99 ? '99+' : $tfNotifUnread }}</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end tfn-menu" aria-labelledby="tfnToggle">
+                            <div class="tfn-menu__head">
+                                <strong>Obaveštenja</strong>
+                                <button type="button" id="tfnMarkAll" @if ($tfNotifUnread === 0) hidden @endif>Označi sve kao pročitano</button>
+                            </div>
+                            <div class="tfn-menu__list" id="tfnList">
+                                @forelse ($tfNotifItems as $n)
+                                    @include('partials.notification-item', ['n' => $n])
+                                @empty
+                                    <div class="tfn-menu__empty"><i class='bx bx-bell'></i>Još nemaš obaveštenja.</div>
+                                @endforelse
+                            </div>
+                            <a class="tfn-menu__foot" href="{{ route('notifications.index') }}">Sva obaveštenja</a>
+                        </div>
+                    </div>
+
+                    {{-- Nalog --}}
+                    <div class="dropdown tfh__account tfh__hide-sm">
+                        <button type="button" class="tfh__avatar" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Moj nalog">
+                            {{ mb_strtoupper(mb_substr(Auth::user()->firstName ?? Auth::user()->firstname ?? 'T', 0, 1)) }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end tfh__menu">
+                            <li class="tfh__menu-head">
+                                <strong>{{ Auth::user()->firstName ?? Auth::user()->firstname }}</strong>
+                                <span>{{ Auth::user()->email }}</span>
+                            </li>
+                            <li><a class="dropdown-item" href="/dashboard"><i class='bx bx-grid-alt'></i> Moji oglasi</a></li>
+                            <li><a class="dropdown-item" href="/offers"><i class='bx bx-transfer-alt'></i> Ponude</a></li>
+                            <li><a class="dropdown-item" href="/sendOffers"><i class='bx bx-send'></i> Moji zahtevi</a></li>
+                            <li><a class="dropdown-item" href="/messages"><i class='bx bx-message-rounded'></i> Poruke</a></li>
+                            <li><a class="dropdown-item" href="/notifications"><i class='bx bx-bell'></i> Obaveštenja</a></li>
+                            <li><a class="dropdown-item" href="/wishlist"><i class='bx bx-heart'></i> Oglasi koje pratim</a></li>
+                            @if (Auth::user()->is_admin)
+                                <li><a class="dropdown-item" href="/admin/dashboard"><i class='bx bx-shield-quarter'></i> Admin panel</a></li>
+                            @endif
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}"
+                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <i class='bx bx-log-out'></i> Odjavi se
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
+                @else
+                    <a href="{{ route('login') }}" class="tfh__login">Prijavi se</a>
+                @endauth
+
+                <a href="/products.create" class="tfh__cta">
+                    <i class='bx bx-plus'></i><span>Postavi oglas</span>
+                </a>
+            </div>
+        </div>
+
+        <form class="tfh__search tfh__search--mobile" action="{{ url('/search') }}" method="get" role="search">
+            <i class='bx bx-search'></i>
+            <input type="search" name="query" value="{{ request('query') }}" placeholder="Šta tražiš?" aria-label="Pretraži oglase">
+        </form>
+    </header>
+
+    {{-- Mobilni meni --}}
+    <div class="tfh-overlay" id="tfhOverlay" hidden></div>
+    <aside class="tfh-drawer" id="tfhDrawer" aria-label="Meni" aria-hidden="true">
+        <div class="tfh-drawer__head">
+            <a href="/" class="tfh__brand">
+                <img src="/assets/images/logo.svg" alt="">
+                <span>Trange Frange</span>
+            </a>
+            <button type="button" class="tfh__icon" id="tfhClose" aria-label="Zatvori meni"><i class='bx bx-x'></i></button>
+        </div>
+
+        @auth
+            <div class="tfh-drawer__user">
+                <span class="tfh__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(Auth::user()->firstName ?? Auth::user()->firstname ?? 'T', 0, 1)) }}</span>
+                <div>
+                    <strong>{{ Auth::user()->firstName ?? Auth::user()->firstname }}</strong>
+                    <span>{{ Auth::user()->email }}</span>
+                </div>
+            </div>
+        @endauth
+
+        <nav class="tfh-drawer__nav">
+            @foreach ($tfNav as [$href, $label, $active])
+                <a href="{{ $href }}" class="{{ $active ? 'is-active' : '' }}">{{ $label }}</a>
+            @endforeach
+        </nav>
+
+        @auth
+            <p class="tfh-drawer__label">Moj nalog</p>
+            <nav class="tfh-drawer__nav tfh-drawer__nav--small">
+                <a href="/dashboard"><i class='bx bx-grid-alt'></i> Moji oglasi</a>
+                <a href="/offers"><i class='bx bx-transfer-alt'></i> Ponude</a>
+                <a href="/sendOffers"><i class='bx bx-send'></i> Moji zahtevi</a>
+                <a href="/messages"><i class='bx bx-message-rounded'></i> Poruke</a>
+                <a href="/notifications"><i class='bx bx-bell'></i> Obaveštenja</a>
+                <a href="/wishlist"><i class='bx bx-heart'></i> Oglasi koje pratim</a>
+                @if (Auth::user()->is_admin)
+                    <a href="/admin/dashboard"><i class='bx bx-shield-quarter'></i> Admin panel</a>
+                @endif
+                <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class='bx bx-log-out'></i> Odjavi se</a>
+            </nav>
+        @else
+            <div class="tfh-drawer__guest">
+                <a href="{{ route('login') }}" class="tfh__login">Prijavi se</a>
+                @if (Route::has('register'))
+                    <a href="{{ route('register') }}" class="tfh-drawer__register">Napravi nalog</a>
+                @endif
+            </div>
+        @endauth
+
+        <a href="/products.create" class="tfh__cta tfh-drawer__cta"><i class='bx bx-plus'></i><span>Postavi oglas</span></a>
+    </aside>
     <main class="">
         @yield('content')
     </main>
@@ -617,191 +568,64 @@
 		</section>
 	</footer> --}}
 
-    <footer>
-        <section class="py-4 border-top bg-light">
-            <div class="container">
-                <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-4">
-                    <div class="col">
-                        <div class="footer-section1 mb-3">
-                            <h6 class="mb-3 text-uppercase">Kontakt Informacija</h6>
-                            {{-- <div class="address mb-3">
-									<p class="mb-0 text-uppercase">Adresa</p>
-									<p class="mb-0 font-12">Svetolika Rankovića 4</p>
-								</div>
-								<div class="phone mb-3">
-									<p class="mb-0 text-uppercase">Telefon</p>
-									<p class="mb-0 font-13">Toll Free (123) 472-796</p>
-									
-								</div> --}}
-                            <div class="email mb-3">
-                                <p class="mb-0 text-uppercase">Email</p>
-                                {{-- <p class="mb-0 font-13">info@trange-frange.rs</p> --}}
-                                <a href="mailto:info@trange-frange.rs">info@trange-frange.rs</a><br>
-                                <a href="mailto:info@trange-frange.rs">support@trange-frange.rs</a>
-                            </div>
-
-                        </div>
+    @unless (View::hasSection('no_footer'))
+    <footer class="tff">
+        <div class="tff__inner">
+            <div class="tff__top">
+                <div class="tff__about">
+                    <a href="/" class="tff__brand">
+                        <img src="/assets/images/logo.svg" alt="">
+                        <span>Trange Frange</span>
+                    </a>
+                    <p>Platforma za razmenu stvari bez novca. Ono što tebi više ne treba, nekom drugom može da posluži.</p>
+                    <div class="tff__social">
+                        <a href="https://www.instagram.com/trange.frange.rs/" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class='bx bxl-instagram'></i>
+                        </a>
+                        <a href="mailto:info@trange-frange.rs" aria-label="Pošalji email">
+                            <i class='bx bx-envelope'></i>
+                        </a>
                     </div>
-                    <div class="col">
-                        <div class="footer-section2 mb-3">
-                            <h6 class="mb-3 text-uppercase">Korisno</h6>
-                            <ul class="list-unstyled">
-                                <li class="mb-1"><a href="/"><i class='bx bx-chevron-right'></i>Početna</a></li>
-                                <li class="mb-1"><a href="/about"><i class='bx bx-chevron-right'></i>O nama</a></li>
-                                <li class="mb-1"><a href="/kakoradi"><i class='bx bx-chevron-right'></i>Kako radi</a></li>
-                                <li class="mb-1"><a href="/postavioglas"><i class='bx bx-chevron-right'></i>Kako postaviti oglas</a></li>
-                                <li class="mb-1"><a href="/razmena"><i class='bx bx-chevron-right'></i>Uputstvo za razmenu</a></li>
-                                <li class="mb-1"><a href="/messages"><i class='bx bx-chevron-right'></i>Poruke</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="footer-section2 mb-3">
-                            <h6 class="mb-3 text-uppercase">Uslovi i pravila</h6>
-                            <ul class="list-unstyled">
-
-                                <li class="mb-1"><a href="/uslovi"><i class='bx bx-chevron-right'></i>Uslovi korišćenja</a></li>
-                                
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="footer-section2 mb-3">
-                            <h6 class="mb-3 text-uppercase">Društvene mreže</h6>
-                            <ul class="list-unstyled">
-
-                                <a href="https://www.instagram.com/trange.frange.rs/"> <img src="/assets/images/icons/instagram.svg" > </a>
-                                <a href="/uslovi"> <img src="/assets/images/icons/facebook.svg" > </a>
-                                
-                                
-                            </ul>
-                        </div>
-                    </div>
-                    {{-- <div class="col">
-							<div class="footer-section4 mb-3">
-								<h6 class="mb-3 text-uppercase">Stay informed</h6>
-								<div class="subscribe">
-									<input type="text" class="form-control radius-30" placeholder="Enter Your Email" />
-									<div class="mt-2 d-grid">	<a href="javascript:;" class="btn btn-dark btn-ecomm radius-30">Subscribe</a>
-									</div>
-									<p class="mt-2 mb-0 font-13">Subscribe to our newsletter to receive early discount offers, updates and new products info.</p>
-								</div>
-								<div class="download-app mt-3">
-									<h6 class="mb-3 text-uppercase">Download our app</h6>
-									<div class="d-flex align-items-center gap-2">
-										<a href="javascript:;">
-											<img src="assets/images/icons/apple-store.png" class="" width="160" alt="" />
-										</a>
-										<a href="javascript:;">
-											<img src="assets/images/icons/play-store.png" class="" width="160" alt="" />
-										</a>
-									</div>
-								</div>
-							</div>
-						</div> --}}
                 </div>
-                <!--end row-->
-                <hr />
-                <div class="row row-cols-1 row-cols-md-2 align-items-center">
-                    <div class="col">
-                        <p class="mb-0">Copyright © 2022. All right reserved.</p>
-                    </div>
-                    {{-- <div class="col text-end">
-							<div class="payment-icon">
-								<div class="row row-cols-auto g-2 justify-content-end">
-									<div class="col">
-										<img src="assets/images/icons/visa.png" alt="" />
-									</div>
-									<div class="col">
-										<img src="assets/images/icons/paypal.png" alt="" />
-									</div>
-									<div class="col">
-										<img src="assets/images/icons/mastercard.png" alt="" />
-									</div>
-									<div class="col">
-										<img src="assets/images/icons/american-express.png" alt="" />
-									</div>
-								</div>
-							</div>
-						</div> --}}
+
+                <nav class="tff__col" aria-label="Razmena">
+                    <h2>Razmena</h2>
+                    <a href="/">Svi oglasi</a>
+                    <a href="/products.create">Postavi oglas</a>
+                    <a href="/kakoradi">Kako radi</a>
+                    <a href="/postavioglas">Kako postaviti oglas</a>
+                    <a href="/razmena">Uputstvo za razmenu</a>
+                </nav>
+
+                <nav class="tff__col" aria-label="Trange Frange">
+                    <h2>Trange Frange</h2>
+                    <a href="/about">O nama</a>
+                    <a href="/blog">Blog</a>
+                    <a href="/contact">Kontakt</a>
+                    <a href="/uslovi">Uslovi korišćenja</a>
+                </nav>
+
+                <div class="tff__col">
+                    <h2>Pišite nam</h2>
+                    <a href="mailto:info@trange-frange.rs">info@trange-frange.rs</a>
+                    <a href="mailto:support@trange-frange.rs">support@trange-frange.rs</a>
                 </div>
-                <!--end row-->
             </div>
-        </section>
+
+            <p class="tff__wordmark" aria-hidden="true">Razmeni, ne bacaj.</p>
+
+            <div class="tff__bottom">
+                <span>© {{ date('Y') }} Trange Frange</span>
+                <span>Razmena stvari bez novca</span>
+            </div>
+        </div>
     </footer>
-    <!--end footer section-->
+    @endunless
 
 
 
-
-<script>
-    async function confirmDelete(event, productId) {
-        // Preveniranje klasičnog ponašanja linka
-        event.preventDefault();
-
-        // Prikazivanje SweetAlert 2 dijaloga
-        const result = await Swal.fire({
-            title: 'Da li ste sigurni?',
-            text: "Ova radnja će trajno obrisati oglas!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Da, obriši!',
-            cancelButtonText: 'Ne, otkaži!',
-            reverseButtons: true
-        });
-
-        // Ako korisnik potvrdi brisanje, šaljemo formu
-        if (result.isConfirmed) {
-            document.getElementById('frmDelete-' + productId).submit();
-        } else {
-            // Ako korisnik otkaže, prikazujemo obaveštenje da je operacija otkazana
-            Swal.fire(
-                'Otkazano',
-                'Oglas nije obrisan.',
-                'info'
-            );
-        }
-    }
-</script>
-
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var deleteButton = document.getElementById("deleteButton");
-            var deleteForm = document.getElementById("frmDelete");
-
-            if (deleteButton && deleteForm) {
-                deleteButton.onclick = function(event) {
-                    event.preventDefault(); // Prevents default link behavior
-                    deleteForm.submit();
-                };
-            }
-        });
-    </script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var deleteButtons = document.querySelectorAll('.deleteButton');
-
-            deleteButtons.forEach(function(deleteButton) {
-                deleteButton.addEventListener('click', function(event) {
-                    event.preventDefault(); // Prevents default link behavior
-                    var itemId = this.getAttribute('data-id'); // Get the ID from data attribute
-                    var deleteForm = document.getElementById('formDelete-' +
-                        itemId); // Find the corresponding form
-
-                    if (deleteForm) {
-                        deleteForm.submit(); // Submit the form
-                    }
-                });
-            });
-        });
-    </script>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-
-
     <script type='text/javascript'>
         $('.like-button').click(function() {
             var likedUserId = $(this).data('user-id');
@@ -831,138 +655,81 @@
             $('.like-button').prop('disabled', false);
         });
     </script>
-    <script type='text/javascript'>
-        $('.dislike-button').click(function() {
-            var likedUserId = $(this).data('user-id');
-            $('.dislike-button').prop('disabled', true);
-            $('.like-button').prop('disabled', true);
-            var dislikeCount = $(this).data('dislike-count');
-            // $('.dislike-count').html('Loading...');
-
-            $.ajax({
-                method: 'POST',
-                url: '{{ route('dislike') }}',
-                data: {
-                    liked_user_id: likedUserId,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(html) {
-                    console.log(html);
-                    $('.like-count').html(html.liked);
-                    $('.dislike-count').html(html.disliked);
-                    // Handle success response
-                    // location.reload();
-                },
-                error: function(xhr) {
-                    // Handle error response
-                    console.log(xhr.responseText);
-                }
-            });
-            $('.dislike-button').prop('disabled', false);
-            $('.like-button').prop('disabled', false);
-        });
-    </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const checkbox = document.getElementById("flexSwitchCheckChecked");
+    /* ===== Zajedničko ponašanje (Trange Frange) ===== */
+    (function () {
+        // Prikaži / sakrij lozinku: <button data-tf-toggle-pass="idPolja">
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-tf-toggle-pass]');
+            if (!btn) return;
+            var input = document.getElementById(btn.getAttribute('data-tf-toggle-pass'));
+            if (!input) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-label', show ? 'Sakrij lozinku' : 'Prikaži lozinku');
+            var icon = btn.querySelector('i');
+            if (icon) icon.className = 'bx ' + (show ? 'bx-hide' : 'bx-show');
+        });
 
-            if (checkbox) {
-                checkbox.addEventListener("click", function() {
-                    if (checkbox.checked) {
-                        checkbox.value = "1"; // Checked state
-                    } else {
-                        checkbox.value = "0"; // Unchecked state
-                    }
+        // Potvrda pre slanja forme: <form data-tf-confirm="Tekst" data-tf-confirm-title="Naslov">
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!form.matches || !form.matches('form[data-tf-confirm]') || form.dataset.tfConfirmed) return;
+            e.preventDefault();
+            var title = form.getAttribute('data-tf-confirm-title') || 'Da li si siguran?';
+            var text = form.getAttribute('data-tf-confirm');
+            var confirmText = form.getAttribute('data-tf-confirm-button') || 'Potvrdi';
+            var go = function () { form.dataset.tfConfirmed = '1'; form.submit(); };
+            if (window.Swal) {
+                Swal.fire({
+                    title: title, text: text, icon: 'warning',
+                    showCancelButton: true, reverseButtons: true,
+                    confirmButtonText: confirmText, cancelButtonText: 'Otkaži',
+                    confirmButtonColor: '#B3261E'
+                }).then(function (r) { if (r.isConfirmed) go(); });
+            } else if (window.confirm(title + '\n\n' + text)) {
+                go();
+            }
+        }, true);
+
+        // Filter tabova: <div class="tf-tabs" data-tf-filter="#lista"> + stavke sa data-status
+        document.querySelectorAll('[data-tf-filter]').forEach(function (tabs) {
+            var list = document.querySelector(tabs.getAttribute('data-tf-filter'));
+            if (!list) return;
+            var empty = list.querySelector('[data-tf-filter-empty]');
+            tabs.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-filter]');
+                if (!b) return;
+                tabs.querySelectorAll('[data-filter]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+                var f = b.getAttribute('data-filter'), shown = 0;
+                list.querySelectorAll('[data-status]').forEach(function (item) {
+                    var ok = f === 'all' || item.getAttribute('data-status') === f;
+                    item.hidden = !ok;
+                    if (ok) shown++;
                 });
-            }
-        });
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var deleteButton = document.getElementById("btnDelete");
-            var deleteForm = document.getElementById("frmDelete");
-
-            if (deleteButton && deleteForm) {
-                deleteButton.onclick = function(event) {
-                    event.preventDefault(); // Prevents default link behavior
-                    deleteForm.submit();
-                };
-            }
-        });
-    </script>
-
-    <script>
-        document.querySelectorAll('.deleteButton').forEach(button => {
-            button.addEventListener('click', function(event) {
-                event.preventDefault();
-                const productId = this.getAttribute('data-id');
-                document.getElementById('frmDelete-' + productId).submit();
+                if (empty) empty.hidden = shown > 0;
             });
         });
-    </script>
-    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#description'))
-            .then(editor => {
-                editorInstance = editor;
-                editor.ui.view.editable.element.style.height = '250px';
-                editor.editing.view.change(writer => {
-                    writer.setStyle('min-height', '250px', editor.editing.view.document.getRoot());
-                });
-            })
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
-    <script>
-        document.getElementById('togglePassword').addEventListener('click', function(e) {
-            e.preventDefault();
-            var passwordInput = document.getElementById('inputChoosePassword');
-            var passwordIcon = document.getElementById('toggleIcon');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                passwordIcon.classList.remove('bx-hide');
-                passwordIcon.classList.add('bx-show');
-            } else {
-                passwordInput.type = 'password';
-                passwordIcon.classList.remove('bx-show');
-                passwordIcon.classList.add('bx-hide');
-            }
-        });
-    </script>
 
-    <script>
-        document.getElementById('togglePassword1').addEventListener('click', function(e) {
-            e.preventDefault();
-            var passwordInput = document.getElementById('inputChoosePassword1');
-            var passwordIcon = document.getElementById('toggleIcon1');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                passwordIcon.classList.remove('bx-hide');
-                passwordIcon.classList.add('bx-show');
-            } else {
-                passwordInput.type = 'password';
-                passwordIcon.classList.remove('bx-show');
-                passwordIcon.classList.add('bx-hide');
-            }
-        });
-
-        document.getElementById('togglePassword2').addEventListener('click', function(e) {
-            e.preventDefault();
-            var passwordInput = document.getElementById('inputConfirmPassword');
-            var passwordIcon = document.getElementById('toggleIcon2');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                passwordIcon.classList.remove('bx-hide');
-                passwordIcon.classList.add('bx-show');
-            } else {
-                passwordInput.type = 'password';
-                passwordIcon.classList.remove('bx-show');
-                passwordIcon.classList.add('bx-hide');
-            }
-        });
+        // CKEditor samo na stranicama koje imaju polje za opis
+        var desc = document.getElementById('description');
+        if (desc && desc.tagName === 'TEXTAREA') {
+            var s = document.createElement('script');
+            s.src = 'https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js';
+            s.onload = function () {
+                ClassicEditor.create(desc, {
+                    toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|', 'undo', 'redo']
+                }).then(function (editor) {
+                    window.editorInstance = editor;
+                    // CKEditor ne popunjava textarea sam pre validacije forme
+                    var form = desc.closest('form');
+                    if (form) form.addEventListener('submit', function () { desc.value = editor.getData(); }, true);
+                }).catch(function (err) { console.error(err); });
+            };
+            document.head.appendChild(s);
+        }
+    })();
     </script>
 
     {{-- <script>
@@ -1126,15 +893,7 @@
         });
     </script>
 
-    <script>
-        toastr.options = {
-            "closeButton": true,
-            "progressBar": true,
-            "positionClass": "toast-top-right", // Pozicija obaveštenja
-            "timeOut": "5000", // Vreme trajanja obaveštenja
-            "extendedTimeOut": "1000"
-        };
-    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0KBNKD08G6"></script>
     <script>
@@ -1152,6 +911,15 @@
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        if (window.toastr) toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right", // Pozicija obaveštenja
+            "timeOut": "5000", // Vreme trajanja obaveštenja
+            "extendedTimeOut": "1000"
+        };
+    </script>
     <!-- Bootstrap JS -->
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
     <!--plugins-->
@@ -1169,172 +937,136 @@
     <script src="{{ asset('/assets/js/app.js') }}"></script>
     @include('sweetalert::alert')
     
+    
     <script>
-    // Enhanced notification system functionality
-    document.addEventListener('DOMContentLoaded', function() {
-        const notificationDropdown = document.querySelector('.nav-item.dropdown.dropdown-large');
-        
-        if (notificationDropdown) {
-            const dropdownToggle = notificationDropdown.querySelector('[data-bs-toggle="dropdown"]');
-            const dropdownMenu = notificationDropdown.querySelector('.dropdown-menu');
-            
-            if (dropdownToggle && dropdownMenu) {
-                // Mobile positioning fix
-                dropdownToggle.addEventListener('click', function(e) {
-                    setTimeout(function() {
-                        if (window.innerWidth <= 768) {
-                            dropdownMenu.style.position = 'fixed';
-                            dropdownMenu.style.top = 'auto';
-                            dropdownMenu.style.right = '10px';
-                            dropdownMenu.style.zIndex = '99999';
-                            dropdownMenu.style.transform = 'none';
-                        }
-                    }, 10);
-                });
-                
-                notificationDropdown.addEventListener('shown.bs.dropdown', function() {
-                    if (window.innerWidth <= 768) {
-                        dropdownMenu.style.position = 'fixed';
-                        dropdownMenu.style.top = 'auto';
-                        dropdownMenu.style.right = '10px';
-                        dropdownMenu.style.zIndex = '99999';
-                        dropdownMenu.style.transform = 'none';
-                    }
-                    
-                    // Add animation to notification items
-                    const notificationItems = dropdownMenu.querySelectorAll('.notification-item');
-                    notificationItems.forEach((item, index) => {
-                        item.style.opacity = '0';
-                        item.style.transform = 'translateX(-20px)';
-                        setTimeout(() => {
-                            item.style.transition = 'all 0.3s ease';
-                            item.style.opacity = '1';
-                            item.style.transform = 'translateX(0)';
-                        }, index * 100);
-                    });
-                });
-                
-                notificationDropdown.addEventListener('hidden.bs.dropdown', function() {
-                    dropdownMenu.style.position = '';
-                    dropdownMenu.style.top = '';
-                    dropdownMenu.style.right = '';
-                    dropdownMenu.style.zIndex = '';
-                    dropdownMenu.style.transform = '';
-                });
-            }
+    (function () {
+        var drawer = document.getElementById('tfhDrawer');
+        var overlay = document.getElementById('tfhOverlay');
+        var openBtn = document.getElementById('tfhOpen');
+        var closeBtn = document.getElementById('tfhClose');
+        if (!drawer || !openBtn) return;
+        function setOpen(open) {
+            drawer.classList.toggle('is-open', open);
+            drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            overlay.hidden = !open;
+            document.body.classList.toggle('tfh-locked', open);
+            if (open) { closeBtn.focus(); } else { openBtn.focus(); }
         }
-        
-        // Add click animations to notification items
-        document.querySelectorAll('.notification-item').forEach(item => {
-            item.addEventListener('click', function(e) {
-                // Add ripple effect
-                const ripple = document.createElement('div');
-                ripple.style.position = 'absolute';
-                ripple.style.borderRadius = '50%';
-                ripple.style.background = 'rgba(0, 123, 255, 0.3)';
-                ripple.style.transform = 'scale(0)';
-                ripple.style.animation = 'ripple 0.6s linear';
-                ripple.style.left = e.offsetX + 'px';
-                ripple.style.top = e.offsetY + 'px';
-                ripple.style.width = ripple.style.height = '20px';
-                ripple.style.pointerEvents = 'none';
-                
-                this.style.position = 'relative';
-                this.appendChild(ripple);
-                
-                setTimeout(() => {
-                    ripple.remove();
-                }, 600);
-            });
+        openBtn.addEventListener('click', function () { setOpen(true); });
+        closeBtn.addEventListener('click', function () { setOpen(false); });
+        overlay.addEventListener('click', function () { setOpen(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
         });
-    });
-    
-    // Mark all notifications as read
-    function markAllAsRead() {
-        const markAllBtn = document.querySelector('.mark-all-read');
-        if (markAllBtn) {
-            markAllBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Obrađujem...';
-            markAllBtn.disabled = true;
-        }
-        
-        // Get all unread notification IDs
-        const notificationItems = document.querySelectorAll('.notification-item.unread');
-        const notificationIds = Array.from(notificationItems).map(item => {
-            const href = item.getAttribute('href');
-            const match = href.match(/\/notifications\/mark-as-read\/([^\/]+)/);
-            return match ? match[1] : null;
-        }).filter(id => id !== null);
-        
-        if (notificationIds.length === 0) {
-            if (markAllBtn) {
-                markAllBtn.innerHTML = '<i class="bx bx-check"></i> Označi sve';
-                markAllBtn.disabled = false;
-            }
-            return;
-        }
-        
-        // Send AJAX request to mark all as read
-        fetch('/notifications/mark-all-read', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            body: JSON.stringify({
-                notification_ids: notificationIds
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Remove unread styling and update badge
-                notificationItems.forEach(item => {
-                    item.classList.remove('unread');
-                    const indicator = item.querySelector('.notification-unread-indicator');
-                    if (indicator) {
-                        indicator.remove();
-                    }
-                });
-                
-                // Update badge count
-                const badge = document.querySelector('.notification-toggle .alert-count');
-                if (badge) {
-                    badge.remove();
-                }
-                
-                // Hide mark all button
-                const markAllBtn = document.querySelector('.mark-all-read');
-                if (markAllBtn) {
-                    markAllBtn.style.display = 'none';
-                }
-                
-                // Show success message
-                if (typeof toastr !== 'undefined') {
-                    toastr.success('Sva obaveštenja su označena kao pročitana');
-                }
-            }
-        })
-        .catch(error => {
-            console.error('Error marking notifications as read:', error);
-            if (markAllBtn) {
-                markAllBtn.innerHTML = '<i class="bx bx-check"></i> Označi sve';
-                markAllBtn.disabled = false;
-            }
-        });
-    }
-    
-    // Add ripple animation CSS
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes ripple {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
+    })();
     </script>
+    @auth
+    <script>
+    /* ===== Obaveštenja i brojači u headeru ===== */
+    (function () {
+        var msgBadge = document.getElementById('tfh-msg-count');
+        var notifBadge = document.getElementById('tfh-notif-count');
+        var list = document.getElementById('tfnList');
+        var markAll = document.getElementById('tfnMarkAll');
+        var dropdown = document.getElementById('tfnDropdown');
+        var csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        var lastUnread = notifBadge ? parseInt(notifBadge.textContent, 10) || 0 : 0;
+        var knownIds = {};
+        if (list) list.querySelectorAll('[data-id]').forEach(function (el) { knownIds[el.getAttribute('data-id')] = true; });
+
+        function setBadge(el, n) {
+            if (!el || typeof n !== 'number') return;
+            el.textContent = n > 99 ? '99+' : n;
+            el.style.display = n > 0 ? '' : 'none';
+        }
+        window.tfSetMessageBadge = function (n) { setBadge(msgBadge, n); };
+
+        function item(n) {
+            var a = document.createElement('a');
+            a.className = 'tfn-item' + (n.read ? '' : ' is-unread');
+            a.href = n.open_url;
+            a.setAttribute('data-id', n.id);
+            var ic = document.createElement('span');
+            ic.className = 'tfn-item__icon tfn-tone--' + n.tone;
+            ic.setAttribute('aria-hidden', 'true');
+            var i = document.createElement('i'); i.className = 'bx ' + n.icon; ic.appendChild(i);
+            var body = document.createElement('span'); body.className = 'tfn-item__body';
+            var t = document.createElement('strong'); t.className = 'tfn-item__title'; t.textContent = n.title; body.appendChild(t);
+            if (n.message) { var m = document.createElement('span'); m.className = 'tfn-item__msg'; m.textContent = n.message; body.appendChild(m); }
+            var tm = document.createElement('time'); tm.className = 'tfn-item__time'; tm.textContent = n.time; if (n.at) tm.setAttribute('datetime', n.at); body.appendChild(tm);
+            a.appendChild(ic); a.appendChild(body);
+            if (!n.read) { var d = document.createElement('span'); d.className = 'tfn-item__dot'; a.appendChild(d); }
+            return a;
+        }
+
+        function render(items) {
+            if (!list) return;
+            list.textContent = '';
+            if (!items.length) {
+                var e = document.createElement('div'); e.className = 'tfn-menu__empty';
+                var ei = document.createElement('i'); ei.className = 'bx bx-bell'; e.appendChild(ei);
+                e.appendChild(document.createTextNode('Još nemaš obaveštenja.'));
+                list.appendChild(e);
+                return;
+            }
+            items.forEach(function (n) { list.appendChild(item(n)); });
+        }
+
+        function apply(d, announce) {
+            setBadge(notifBadge, d.unread);
+            setBadge(msgBadge, d.messages_unread);
+            if (markAll) markAll.hidden = d.unread === 0;
+            var menuOpen = dropdown && dropdown.querySelector('.dropdown-menu.show');
+            if (!menuOpen) render(d.items || []);
+            if (announce && window.toastr) {
+                (d.items || []).forEach(function (n) {
+                    if (!n.read && !knownIds[n.id]) {
+                        toastr.info(n.message || '', n.title, { onclick: function () { location.href = n.open_url; } });
+                    }
+                });
+            }
+            (d.items || []).forEach(function (n) { knownIds[n.id] = true; });
+            lastUnread = d.unread;
+        }
+
+        function poll() {
+            if (document.hidden) return;
+            fetch('/notifications/summary', { headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) { if (d) apply(d, true); })
+                .catch(function () {});
+        }
+
+        if (markAll) markAll.addEventListener('click', function () {
+            markAll.disabled = true;
+            fetch('/notifications/mark-all-read', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf, 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin'
+            }).then(function () {
+                setBadge(notifBadge, 0);
+                markAll.hidden = true;
+                if (list) list.querySelectorAll('.tfn-item.is-unread').forEach(function (el) {
+                    el.classList.remove('is-unread');
+                    var dot = el.querySelector('.tfn-item__dot'); if (dot) dot.remove();
+                });
+            }).catch(function () {}).then(function () { markAll.disabled = false; });
+        });
+
+        // Čim se meni otvori, osveži ga
+        if (dropdown) dropdown.addEventListener('show.bs.dropdown', function () {
+            fetch('/notifications/summary', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) { if (d) { render(d.items || []); setBadge(notifBadge, d.unread); if (markAll) markAll.hidden = d.unread === 0; } })
+                .catch(function () {});
+        });
+
+        setInterval(poll, 30000);
+        document.addEventListener('visibilitychange', poll);
+    })();
+    </script>
+    @endauth
     </body>
 
 </html>

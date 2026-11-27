@@ -1,48 +1,36 @@
 @extends('layouts.master')
-@section('title', 'Resetovanje Lozinke')
+
+@section('title', 'Zaboravljena lozinka — Trange Frange')
+@section('no_footer', '1')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Resetovanje Lozinke') }}</div>
+<div class="tf-auth">
+    @include('partials.auth-aside', [
+        'title' => 'Desi se svakome.',
+        'lead'  => 'Upiši email adresu naloga i poslaćemo ti link za novu lozinku.',
+    ])
+    <main class="tf-auth__main">
+        <div class="tf-auth__box">
+            <h1>Nova lozinka</h1>
+            <p class="tf-auth__lead">Poslaćemo ti link za postavljanje nove lozinke.</p>
 
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Adresa') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Pošalji link za restart lozinke') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+            @if (session('status'))
+                <div class="tf-alert tf-alert--success" role="status" style="margin-bottom:18px">
+                    <i class='bx bx-check-circle'></i><span>{{ session('status') }} Proveri i folder za neželjenu poštu.</span>
                 </div>
-            </div>
+            @endif
+
+            <form method="POST" action="{{ route('password.email') }}" class="tf-form" novalidate>
+                @csrf
+                <div class="tf-field">
+                    <label class="tf-label" for="email">Email adresa</label>
+                    <input class="tf-input @error('email') is-invalid @enderror" type="email" name="email" id="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="ime@primer.rs">
+                    @error('email')<span class="tf-error"><i class='bx bx-error-circle'></i>{{ $message }}</span>@enderror
+                </div>
+                <button type="submit" class="tf-btn tf-btn--forest tf-btn--block">Pošalji link</button>
+            </form>
+            <p class="tf-auth__switch">Setio si se? <a href="{{ route('login') }}">Nazad na prijavu</a></p>
         </div>
-    </div>
+    </main>
 </div>
 @endsection

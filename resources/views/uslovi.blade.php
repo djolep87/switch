@@ -1,64 +1,73 @@
 @extends('layouts.master')
 
-@section('title', 'Uslovi korišćenja')
-
+@section('title', 'Uslovi korišćenja — Trange Frange')
 
 @section('content')
-<div class="container-sm">
-    <h4 class="text-center"> Uslovi korišćenja za sajt za zamenu artikala "Trange Frange"</h4>
-    <p class="text-center">
-         Molimo vas da pažljivo pročitate ove Uslove Korišćenja pre nego što pristupite ili koristite sajt "Trange Frange" (u daljem tekstu: "Sajt"). Pristupanjem ili korišćenjem Sajta, izražavate svoju saglasnost sa ovim Uslovima Korišćenja. Ako se ne slažete sa ovim Uslovima Korišćenja, nemojte pristupiti ili koristiti Sajt.
-    </p>
-    
-    <h6 >1. Opšti Uslovi</h6> 
+<section class="tf-band">
+    <div class="tf-wrap">
+        <h1>Uslovi korišćenja</h1>
+        <p>Molimo vas da pažljivo pročitate ove uslove pre korišćenja sajta Trange Frange.</p>
+    </div>
+</section>
 
-    <p>(a) Pristup i korišćenje Sajta je dozvoljeno samo punoletnim osobama ili maloletnicima uz saglasnost roditelja ili staratelja.</p>
-    <p>(b) "Trange Frange" zadržava pravo da u svakom trenutku promeni, izmeni ili ažurira ove Uslove Korišćenja bez obaveštenja korisnika. Vaša obaveza je da povremeno proveravate Uslove Korišćenja radi informisanja o eventualnim promenama.</p>    
-    <p>(c) Svi korisnici su obavezni da se pridržavaju svih primenjivih zakona i propisa pri korišćenju Sajta.</p>
+<div class="tf-page">
+    <div class="tf-wrap tf-wrap--text">
+        <article class="tf-card tf-card__body tf-prose">
+            <p>Pristupanjem ili korišćenjem sajta „Trange Frange“ (u daljem tekstu: „Sajt“) izražavate saglasnost sa ovim uslovima korišćenja. Ako se ne slažete sa njima, nemojte pristupati Sajtu niti ga koristiti.</p>
 
-    <h6>2. Registracija</h6>
-    
-    <p>(a) Da biste pristupili nekim funkcijama Sajta, možda ćete morati da se registrujete i otvorite korisnički nalog. Prilikom registracije, obavezujete se da obezbedite tačne, ažurirane i potpune informacije o sebi.</p>
-    <p>(b) Vi ste odgovorni za očuvanje tajnosti svojih podataka za prijavljivanje na Sajt i odgovorni za sve aktivnosti koje se dešavaju na vašem nalogu.</p>
+            <h2>1. Opšti uslovi</h2>
+            <ol type="a">
+                <li>Pristup i korišćenje Sajta dozvoljeni su samo punoletnim osobama ili maloletnicima uz saglasnost roditelja ili staratelja.</li>
+                <li>„Trange Frange“ zadržava pravo da u svakom trenutku promeni, izmeni ili ažurira ove uslove bez obaveštenja korisnika. Vaša obaveza je da povremeno proveravate uslove radi informisanja o eventualnim promenama.</li>
+                <li>Svi korisnici su obavezni da se pridržavaju svih primenjivih zakona i propisa pri korišćenju Sajta.</li>
+            </ol>
 
-    <h6>3. Zamena Artikala</h6>
+            <h2>2. Registracija</h2>
+            <ol type="a">
+                <li>Da biste pristupili nekim funkcijama Sajta, potrebno je da se registrujete i otvorite korisnički nalog. Prilikom registracije obavezujete se da date tačne, ažurne i potpune informacije o sebi.</li>
+                <li>Odgovorni ste za čuvanje tajnosti svojih podataka za prijavu i za sve aktivnosti na svom nalogu.</li>
+            </ol>
 
-    <p>(a) Sajt "Trange Frange" omogućava korisnicima da postavljaju oglase za zamenu artikala sa drugim korisnicima.</p>
-    <p>(b) Korisnici su odgovorni za tačnost informacija u svojim oglasima i za ispunjavanje dogovorenih zamena.</p>
-    <p>(c) "Trange Frange" ne snosi odgovornost za bilo kakve probleme ili nesporazume koji mogu nastati između korisnika prilikom zamene artikala.</p>
+            <h2>3. Zamena artikala</h2>
+            <ol type="a">
+                <li>Sajt omogućava korisnicima da postavljaju oglase za zamenu artikala sa drugim korisnicima.</li>
+                <li>Korisnici su odgovorni za tačnost informacija u svojim oglasima i za ispunjavanje dogovorenih zamena.</li>
+                <li>„Trange Frange“ ne snosi odgovornost za probleme ili nesporazume koji mogu nastati između korisnika prilikom zamene artikala.</li>
+            </ol>
 
-    <h6>4. Ponašanje na Sajtu</h6>
+            <h2>4. Ponašanje na Sajtu</h2>
+            <ol type="a">
+                <li>Obavezujete se da ćete poštovati primenjive zakone i propise i da nećete neovlašćeno pristupati, oštećivati ili ometati rad Sajta.</li>
+                <li>Zabranjeno je objavljivanje uvredljivih, pretećih, nezakonitih ili neprikladnih sadržaja.</li>
+                <li>„Trange Frange“ zadržava pravo da ukloni ili zabrani pristup korisnicima koji krše ove uslove ili zloupotrebljavaju Sajt.</li>
+            </ol>
 
-    <p>(a) Korišćenjem Sajta, obavezujete se da ćete se pridržavati svih primenjivih zakona i propisa i da nećete vršiti neovlašćeno pristupanje, oštećivati ili narušavati rad Sajta.</p>
-    <p>(b) Zabranjeno je objavljivanje uvredljivih, pretećih, nezakonitih ili neprikladnih sadržaja na Sajtu.</p>
-    <p>(c) "Trange Frange" zadržava pravo da ukloni ili zabrani pristup bilo kojim korisnicima koji krše ove Uslove Korišćenja ili čine zloupotrebu Sajta.</p>
+            <h2>5. Intelektualna svojina</h2>
+            <ol type="a">
+                <li>Sadržaj Sajta, uključujući tekstove, slike, logotipe i druge materijale, zaštićen je autorskim pravima i pripada „Trange Frange“ ili trećim licima.</li>
+                <li>Korisnicima je dozvoljen pristup i korišćenje Sajta, ali ne i reprodukcija, distribucija ili izmena sadržaja bez prethodnog pismenog odobrenja.</li>
+            </ol>
 
-    <h6>5. Intelektualna Svojina</h6>
+            <h2>6. Ograničenje odgovornosti</h2>
+            <ol type="a">
+                <li>„Trange Frange“ ne garantuje tačnost, potpunost ili pouzdanost informacija na Sajtu i ne snosi odgovornost za gubitke ili štetu nastalu korišćenjem Sajta.</li>
+                <li>Sajt se pruža „kakav jeste“ i „kako je dostupan“, bez ikakvih izričitih ili podrazumevanih garancija.</li>
+            </ol>
 
-    <p>(a) Sadržaj na Sajtu, uključujući tekstove, slike, logotipe i druge materijale, zaštićen je autorskim pravima i drugim zakonima o intelektualnoj svojini i pripada "Trange Frange" ili trećim licima.</p>
-    <p>(b) Korisnicima se daje dozvola za pristup i korišćenje Sajta, ali ne i za reprodukciju, distribuciju ili modifikaciju sadržaja bez prethodnog pismenog odobrenja.</p>
+            <h2>7. Poverenje i bezbednost</h2>
+            <ol type="a">
+                <li>„Trange Frange“ čini sve napore da očuva bezbednost korisnika i podataka, ali ne može da garantuje potpunu bezbednost. Sajt koristite na sopstveni rizik.</li>
+                <li>Preporučujemo da budete oprezni i preduzmete razumne mere predostrožnosti prilikom kontakta i zamene sa drugim korisnicima.</li>
+            </ol>
 
-    <h6>6. Ograničenje Odgovornosti</h6>
+            <h2>8. Raskid i suspenzija</h2>
+            <p>„Trange Frange“ zadržava pravo da suspenduje ili obustavi pristup Sajtu korisnicima koji krše ove uslove ili predstavljaju rizik za bezbednost Sajta ili drugih korisnika.</p>
 
-    <p>(a) "Trange Frange" ne garantuje tačnost, potpunost ili pouzdanost informacija na Sajtu i ne snosi odgovornost za eventualne gubitke ili štetu nastalu korišćenjem Sajta.</p>
-    <p>(b) Sajt se pruža "kakav jeste" i "kako je dostupan" bez ikakvih garancija, izraženih ili podrazumevanih.</p>
+            <h2>9. Kontakt</h2>
+            <p>Ako imate pitanja u vezi sa Sajtom ili ovim uslovima, pišite nam na <a href="mailto:info@trange-frange.rs">info@trange-frange.rs</a>.</p>
 
-    <h6>6. Poverenje i Bezbednost</h6>
-
-    <p>(a) "Trange Frange" čini sve napore da očuva bezbednost korisnika i podataka, ali ne može da garantuje potpunu bezbednost. Koristite Sajt na sopstveni rizik.</p>
-    <p>(b) Preporučujemo da korisnici budu oprezni i koriste razumne mere opreza prilikom ostvarivanja kontakta i zamena sa drugim korisnicima.</p>
-
-    <h6>7. Raskid i Suspendovanje</h6>
-
-    <p>(a) "Trange Frange" zadržava pravo da suspenduje ili obustavi pristup Sajtu korisnicima koji krše ove Uslove Korišćenja ili koji predstavljaju rizik za bezbednost Sajta ili drugih korisnika.</p>
-
-    <h6>Kontakt</h6>
-
-    <p>Ako imate pitanja ili komentare u vezi sa Sajtom ili ovim Uslovima Korišćenja, možete nas kontaktirati na [Unesite kontakt informacije].</p>
-    <p>Ovi Uslovi Korišćenja predstavljaju pravni sporazum između vas i "Trange Frange". Korišćenjem Sajta, obavezujete se da ćete se pridržavati ovih Uslova Korišćenja. Hvala što koristite "Trange Frange"!</p>
-    <p>Molimo vas da prilagodite ove uslove svojim specifičnim potrebama i pravilima vašeg sajta. Takođe, konsultujte sa pravnikom kako biste osigurali da su ovi uslovi u skladu sa važećim zakonima i regulativama na vašem području.</p>
-
-
+            <p>Ovi uslovi predstavljaju pravni sporazum između vas i „Trange Frange“. Hvala što koristite Trange Frange!</p>
+        </article>
+    </div>
 </div>
-   
 @endsection

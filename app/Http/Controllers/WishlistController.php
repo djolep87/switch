@@ -81,7 +81,7 @@ class WishlistController extends Controller
 
     public function destroy($id)
     {
-        $wishlist = Wishlist::findOrFail($id);
+        $wishlist = Wishlist::where('id', $id)->where('user_id', auth()->id())->firstOrFail();
         $wishlist->delete();
         toast('Ne pratite više ovaj oglas!', 'warning');
         return back();

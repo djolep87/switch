@@ -1,97 +1,63 @@
 @extends('layouts.master')
-@section('title', 'Kako radi')
+
+@section('title', 'Kako radi — Trange Frange')
 
 @section('content')
-    	<!--wrapper-->
-		<div class="wrapper">
-			<!--start page wrapper -->
-			<div class="page-wrapper">
-				<div class="page-content">
-					<!--start page content-->
-					<section class="py-0 py-lg-4">
-						<div class="container">
-							<div class="row align-items-center">
-								<div class="col-md-6">
-									<h1 class="mb-3">Pravila i uputstva o platformi</h1>
-									<p class="lead">Trange Frange se razlikuje od klasičnih sajtova za kupovinu. Kod nas razmenjujete stvari!</p>
-									<p>Da biste učestvovali u razmeni, potrebno je da postavite oglas – to je vaš "token" za razmenu. Kada vam se nešto dopadne, možete poslati ponudu, a istovremeno ćete i vi dobijati ponude za svoj oglas. Sami odlučujete da li ćete neku ponudu prihvatiti.</p>
-									<ul>
-										<li>✔ Postavite oglas sa slikama i opisom</li>
-										<li>✔ Pretražujte oglase drugih korisnika</li>
-										<li>✔ Pošaljite ponudu za ono što želite</li>
-										<li>✔ Prihvatite ili odbijte ponude koje dobijate</li>
-										<li>✔ Razmenite se direktno ili preko dostave</li>
-									</ul>
-									<p class="fw-bold">Sve je besplatno i jednostavno!</p>
-								</div>
-								<div class="col-md-6 d-flex justify-content-center align-items-center">
-									<img class="img-fluid rounded " src="assets/images/slider.jpg" alt="Ilustracija razmene">
-								</div>
-							</div>
-						</div>
-					</section>
-					<section class="py-5 bg-light">
-						<div class="container">
-							<h4 class="text-center mb-4">Kako funkcioniše Trange Frange?</h4>
-							<div class="row row-cols-1 row-cols-md-3 g-4">
-								<div class="col">
-									<div class="card h-100 border-0 shadow-sm">
-										<div class="card-body text-center">
-											<img src="assets/images/icons/register.png" width="60" alt="">
-											<h5 class="my-3">1. Registrujte se</h5>
-											<p>Napravite svoj nalog za manje od minuta i pridružite se zajednici ljudi koji razmenjuju!</p>
-											<a href="/register" class="btn btn-sm btn-outline-primary">Registruj se</a>
-										</div>
-									</div>
-								</div>
-								<div class="col">
-									<div class="card h-100 border-0 shadow-sm">
-										<div class="card-body text-center">
-											<img src="assets/images/icons/ads.svg" width="60" alt="">
-											<h5 class="my-3">2. Postavite oglas</h5>
-											<p>Fotografišite stvar koju želite da razmenite, dodajte opis i objavite. Sve je besplatno.</p>
-											<a href="/postavioglas" class="btn btn-sm btn-outline-success">Postavi oglas</a>
-										</div>
-									</div>
-								</div>
-								<div class="col">
-									<div class="card h-100 border-0 shadow-sm">
-										<div class="card-body text-center">
-											<img src="assets/images/icons/deal1.svg" width="60" alt="">
-											<h5 class="my-3">3. Počni razmenu</h5>
-											<p>Pregledaj oglase, šalji i primaj ponude. Ako se dogovorite – razmena je uspešna!</p>
-											<a href="/razmena" class="btn btn-sm btn-outline-dark">Više o razmeni</a>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</section>
-					<section class="py-5">
-						<div class="container">
-							<h4 class="text-center mb-4">Saveti za uspešnu razmenu</h4>
-							<div class="row">
-								<div class="col-md-6">
-									<ul>
-										<li>✔ Koristite jasne fotografije</li>
-										<li>✔ Opisujte stanje stvari realno</li>
-										<li>✔ Budite kulturni u komunikaciji</li>
-										<li>✔ Razmenu obavite lično ili preko pouzdane dostave</li>
-									</ul>
-								</div>
-								<div class="col-md-6">
-									<p>Kroz Trange Frange ne samo što štedite novac, već i doprinosite očuvanju životne sredine. Svaka uspešna razmena znači manje otpada i više zadovoljnih korisnika. Vaša aktivnost ovde je deo pozitivne promene!</p>
-								</div>
-							</div>
-						</div>
-					</section>
-					<!--end start page content-->
-				</div>
-			</div>
-			<!--end page wrapper -->
-			<!--Start Back To Top Button-->
-			<a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
-			<!--End Back To Top Button-->
-		</div>
-	<!--end wrapper-->
+<section class="tf-band">
+    <div class="tf-wrap">
+        <h1>Kod nas se stvari ne kupuju. Menjaju se.</h1>
+        <p>Da bi učestvovao u razmeni, postaviš oglas. To je tvoj „token“: kad ti se nešto dopadne, ponudiš svoju stvar, a istovremeno i ti dobijaš ponude za svoj oglas. Ti odlučuješ šta prihvataš.</p>
+    </div>
+</section>
+
+<div class="tf-page">
+    <div class="tf-wrap tf-wrap--text">
+        <ol class="tf-steps-list">
+            <li>
+                <div>
+                    <h3>Napravi nalog</h3>
+                    <p>Registracija traje manje od minuta i potpuno je besplatna.</p>
+                    <p style="margin-top:12px"><a href="{{ route('register') }}" class="tf-btn tf-btn--line tf-btn--sm">Napravi nalog</a></p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h3>Postavi oglas</h3>
+                    <p>Fotografiši stvar koju želiš da razmeniš, dodaj opis i objavi.</p>
+                    <p style="margin-top:12px"><a href="/postavioglas" class="tf-btn tf-btn--line tf-btn--sm">Kako postaviti oglas</a></p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h3>Pošalji i primaj ponude</h3>
+                    <p>Pregledaj oglase drugih, ponudi svoju stvar za ono što ti se dopada i odgovori na ponude koje dobiješ.</p>
+                    <p style="margin-top:12px"><a href="/razmena" class="tf-btn tf-btn--line tf-btn--sm">Više o razmeni</a></p>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <h3>Dogovorite razmenu</h3>
+                    <p>Kad se ponuda prihvati, dopisujete se u porukama i dogovarate kada i gde. Razmenu obavite lično ili preko pouzdane dostave.</p>
+                </div>
+            </li>
+        </ol>
+
+        <section class="tf-card tf-card__body" style="margin-top:32px">
+            <h2 style="font-size:1.4rem; margin-bottom:12px">Saveti za uspešnu razmenu</h2>
+            <div class="tf-prose" style="font-size:1rem">
+                <ul>
+                    <li>Koristi jasne fotografije, po mogućstvu na dnevnom svetlu.</li>
+                    <li>Opiši stanje stvari realno, sa svim manama.</li>
+                    <li>Budi ljubazan u komunikaciji i odgovaraj na vreme.</li>
+                    <li>Razmenu obavi na javnom mestu ili preko pouzdane dostave.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="tf-impact" style="margin-top:16px">
+            <h2>Razmena štedi i planetu</h2>
+            <p style="margin:0">Svaka uspešna razmena znači manje otpada. Na svakom oglasu i u svom profilu vidiš koliko struje, vode i CO₂ su uštedele tvoje razmene.</p>
+        </div>
+    </div>
+</div>
 @endsection

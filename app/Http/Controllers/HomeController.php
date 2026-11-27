@@ -205,7 +205,7 @@ class HomeController extends Controller
 
 
         if (request()->category) {
-            $search_text = $_GET['query'];
+            $search_text = trim((string) $request->input('query', ''));
             $products = Product::where('name', 'LIKE', '%' . $search_text . '%')->with('categories')->where('products.status', 'active')->whereNotIn('products.id', function ($query) { // Specify 'products.id' instead of just 'id'
                 $query->select('products.id')
                     ->from('products')
@@ -240,7 +240,7 @@ class HomeController extends Controller
             $category = $categories->where('name', request()->category)->first();
             $categoryName = $category ? $category->name : '';
         } else {
-            $search_text = $_GET['query'];
+            $search_text = trim((string) $request->input('query', ''));
             $products = Product::where('name', 'LIKE', '%' . $search_text . '%')->with('categories')->where('products.status', 'active')->whereNotIn('products.id', function ($query) { // Specify 'products.id' instead of just 'id'
                 $query->select('products.id')
                     ->from('products')
@@ -345,7 +345,7 @@ class HomeController extends Controller
     public function show(Product $product, Comment $comment, $id, User $user)
     {
 
-        $product = Product::find($id);
+        $product = Product::findOrFail($id);
         $comments = Comment::where('product_user_id', $product->user_id)->orderBy('created_at', 'desc')->get();
 
 
@@ -407,8 +407,9 @@ class HomeController extends Controller
 
         $products = Product::find($id);
 
-        Product::find($id)->increment('views');
         $product = Product::find($id);
+        // Jedinstveni pregled: svaki korisnik jednom, vlasnik se ne računa
+        \App\Support\ProductViews::record($product, request());
         $images = $product->images;
 
         // Add logic to check for existing offers between current user and product owner

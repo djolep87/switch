@@ -52,42 +52,31 @@ Route::delete('offers.destroy/{id}', 'OffersController@destroy')->name('offers.d
 Route::post('/offers.offer_archived/{offer}', 'OffersController@offer_archived')->name('offers.offer_archived');
 Route::post('/offers.sendoffer_archived/{offer}', 'OffersController@sendoffer_archived')->name('offers.sendoffer_archived');
 
-// Messaging System Routes
+// Poruke (chat)
 Route::get('/messages', 'MessagingController@index')->name('messages.index');
 Route::get('/messages/{id}/{offerId?}', 'MessagingController@show')->name('messages.show');
-Route::post('/messages', 'MessagingController@store')->name('messages.store');
-Route::post('/messages/{id}/read', 'MessagingController@markAsRead')->name('messages.read');
-Route::post('/messages/mark-conversation-read', 'MessagingController@markConversationAsRead')->name('messages.mark-conversation-read');
-Route::delete('/messages/{id}', 'MessagingController@destroy')->name('messages.destroy');
-Route::delete('/messages/delete-conversation/{otherUserId}', 'MessagingController@deleteConversation')->name('messages.delete-conversation');
-Route::get('/api/messages', 'MessagingController@getMessages')->name('messages.api');
+
+Route::middleware('auth')->prefix('chat')->group(function () {
+    Route::get('conversations', 'MessagingController@conversations')->name('chat.conversations');
+    Route::get('unread-count', 'MessagingController@unreadCount')->name('chat.unread');
+    Route::get('{offer}/messages', 'MessagingController@messages')->where('offer', '[0-9]+')->name('chat.messages');
+    Route::post('{offer}/messages', 'MessagingController@send')->where('offer', '[0-9]+')->middleware('throttle:30,1')->name('chat.send');
+    Route::post('{offer}/read', 'MessagingController@markRead')->where('offer', '[0-9]+')->name('chat.read');
+    Route::delete('{offer}', 'MessagingController@destroy')->where('offer', '[0-9]+')->name('chat.destroy');
+});
 
 // Route::get('markAsRead/', 'OffersController@markAsRead')->name('markAsRead');
 // Route::get('markAsRead/{notificationId}', 'OffersController@markAsRead')->name('markAsRead');
-Route::get('/notifications/mark-as-read/{notificationId}', function ($notificationId) {
-    $user = auth()->user();
-    $notification = $user->notifications()->find($notificationId);
-
-    if ($notification) {
-        // Obeleži kao pročitano
-        $notification->markAsRead();
-
-        // Vrati korisnika na odgovarajući URL iz notifikacije
-        return redirect($notification->data['url'] ?? '/offers');
-    }
-
-    return redirect('/offers'); // Ako notifikacija ne postoji, preusmeri na default stranicu
-})->name('markAsRead');
-
-Route::post('/notifications/mark-all-read', function (\Illuminate\Http\Request $request) {
-    $user = auth()->user();
-    $notificationIds = $request->input('notification_ids', []);
-    
-    if (!empty($notificationIds)) {
-        $user->notifications()->whereIn('id', $notificationIds)->update(['read_at' => now()]);
-    }
-    
-    return response()->json(['success' => true]);
+// Obaveštenja
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', 'NotificationsController@index')->name('notifications.index');
+    Route::get('/notifications/summary', 'NotificationsController@summary')->name('notifications.summary');
+    Route::get('/notifications/{id}/open', 'NotificationsController@open')->name('notifications.open');
+    Route::get('/notifications/mark-as-read/{id}', 'NotificationsController@open')->name('markAsRead'); // stari linkovi
+    Route::post('/notifications/mark-all-read', 'NotificationsController@markAllRead')->name('notifications.read-all');
+    Route::post('/notifications/{id}/read', 'NotificationsController@markRead')->name('notifications.read');
+    Route::delete('/notifications/read', 'NotificationsController@destroyRead')->name('notifications.destroy-read');
+    Route::delete('/notifications/{id}', 'NotificationsController@destroy')->name('notifications.destroy');
 });
 
 Route::get('search', 'HomeController@search');
